@@ -29,3 +29,16 @@ On a branch, propose an independently authored extension that uses existing rows
 Run npm run compile:content then npm run check. For delivery changes, run npx playwright install chromium and npm run test:e2e or the affected Playwright file after npm run build. Verify gentle retry, small-screen targets, no answer leak, reduced motion and correct independent/assisted evidence. Real child feedback requires anonymised adult-supervised review.
 
 Submit the learning objective, source/rights, test results and remaining human gates in a PR. Do not publish unreviewed educational material. See LEARNING_CONTRIBUTIONS.md and the engine manifest for additional mechanics.
+
+## 5. Reproduce the tutorial contract without changing source
+
+From a fresh checkout, use Node 22 (the supported CI baseline), then run:
+
+```sh
+node scripts/compile-knowledge.mjs
+node scripts/verify-game-tutorial.mjs
+```
+
+Expected: PASS: tutorial recipe, compiled answers and free pack reference agree. The generated assignment maps the dog to its kennel and the rabbit to its burrow. This is a compiler/pack verification, not an independent human gameplay review. For the full browser journey, install dependencies with the supported Node 22/npm toolchain, run the app and follow step 4. If using a newer npm major, do not regenerate the lockfile merely to work around install differences; use the CI toolchain first.
+
+Fresh-checkout source compilation and pack/answer inspection performed on 2026-12-14 at e9f08db07bcbe4c3b3157f633cd05f39d159b563; compiler emitted 840 direct questions and 39 crossword authoring items. Independent contributor feedback remains welcome in #309.

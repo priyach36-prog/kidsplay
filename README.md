@@ -26,13 +26,13 @@ These are implemented surfaces, mechanics or pilots, not a claim that every acti
 
 [Learning catalogue](docs/LEARNING_CATALOGUE.md) · [Create your first game](docs/GAME_TUTORIAL.md) · [Parents and teachers](docs/PARENTS_AND_TEACHERS.md) · [Printable activities](docs/PRINTABLE_ACTIVITIES.md) · [Language contributions](docs/LANGUAGE_CONTRIBUTIONS.md)
 
-[Browser and Android release instructions](docs/PUBLIC_RELEASE.md) · [Release audit](docs/RELEASE_AUDIT.md)
+[Browser and Android release instructions](docs/PUBLIC_RELEASE.md) · [Release audit](docs/RELEASE_AUDIT.md) · [Changelog](docs/RELEASE_CHANGELOG.md) · [Adult feedback pilot](docs/FEEDBACK_PILOT.md) · [AI-assisted maintenance](docs/CODEX_MAINTENANCE.md)
 
 The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). [Download the tested Android debug candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620304/artifacts/16777755567) for evaluation. The [public installable web preview](https://sahnishant.github.io/kidsplay/) is live; the [deployment record](https://github.com/sahnishant/kidsplay/actions/runs/49338632749) identifies the tested revision. A distribution-signed Android release remains pending.
 
 ![Actual First Play gameplay from the browser candidate](docs/screenshots/first-play.webp)
 
-[Capture provenance and screenshots](docs/SCREENSHOTS.md). Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
+[Capture provenance and screenshots](docs/SCREENSHOTS.md) · [Gameplay demonstration (WebM)](docs/screenshots/first-play-demo.webm). Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
 
 ## Web installation and hosting
 
