@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { HINDI_FIRST_PLAY_ACTIVITIES } from '../src/experience/firstPlayHindi';
+import { projectHindiFirstPlay } from '../src/experience/firstPlayHindi';
 import { FIRST_PLAY_ACTIVITIES, evaluateFirstPlayQuestion } from '../src/experience/firstPlayProduction';
+
+const HINDI_FIRST_PLAY_ACTIVITIES = projectHindiFirstPlay();
 
 describe('Hindi First Play presentation pilot', () => {
   it('projects seven existing activities without translating English phonics or changing answer authority', () => {

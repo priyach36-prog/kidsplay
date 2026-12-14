@@ -83,7 +83,7 @@
   let storyProgress = $state(loadStoryProgress());
   let adaptiveInterestSignals = $state(loadAdaptiveInterestSignals());
   let activePlaySurface = $state<FirstPlaySurfaceMode | null>(null);
-  let firstPlayLocale = $state<FirstPlayLocale>('en-IN');
+  let firstPlayLocale = $state<FirstPlayLocale | undefined>(import.meta.env.DEV ? 'en-IN' : undefined);
   let activeSession = $state<SessionLaunch | null>(null);
   let activeEntryId = $state<string | null>(null);
   let activeStoryMission = $state<StoryMission | null>(null);

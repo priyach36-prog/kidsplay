@@ -48,4 +48,4 @@ export function projectHindiFirstPlay(): FirstPlayActivity[] {
   }
   return result;
 }
-export const HINDI_FIRST_PLAY_ACTIVITIES = projectHindiFirstPlay();
+

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HINDI_FIRST_PLAY_ACTIVITIES, type FirstPlayLocale } from '../experience/firstPlayHindi';
+  import { projectHindiFirstPlay, type FirstPlayLocale } from '../experience/firstPlayHindi';
   import { onDestroy } from 'svelte';
   import type { PresentableItem, SingleChoiceQuestion } from '../contracts/question';
   import DragToTarget from '../engines/DragToTarget.svelte';
@@ -35,7 +35,7 @@
 
   let { mode, locale = 'en-IN', onExit }: { mode: FirstPlaySurfaceMode; locale?: FirstPlayLocale; onExit?: () => void } = $props();
   let hindi = $derived(import.meta.env.DEV && mode === 'first_play' && locale === 'hi-IN');
-  let activities = $derived(mode === 'first_play' ? ((import.meta.env.DEV && hindi) ? HINDI_FIRST_PLAY_ACTIVITIES : FIRST_PLAY_ACTIVITIES) : VISUAL_REASONING_ACTIVITIES);
+  let activities = $derived(mode === 'first_play' ? ((import.meta.env.DEV && hindi) ? projectHindiFirstPlay() : FIRST_PLAY_ACTIVITIES) : VISUAL_REASONING_ACTIVITIES);
   let index = $state(0);
   let interactionEpoch = $state(0);
   let complete = $state(false);
@@ -161,8 +161,8 @@
 <main
   class="first-play-viewport"
   style="height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;overflow:hidden"
-  lang={(import.meta.env.DEV && hindi) ? 'hi' : 'en'}
-  data-first-play-locale={(import.meta.env.DEV && hindi) ? 'hi-IN' : 'en-IN'}
+  lang={import.meta.env.DEV ? (hindi ? 'hi' : 'en') : undefined}
+  data-first-play-locale={import.meta.env.DEV ? (hindi ? 'hi-IN' : 'en-IN') : undefined}
   data-first-play-mode={mode}
   data-activity-id={current?.id}
   data-feedback={feedback}
