@@ -1,5 +1,8 @@
 name: Public Pages release
 on:
+  push:
+    branches: [main]
+    paths: ['.github/pages-release.json']
   workflow_dispatch:
     inputs:
       approved_sha:
@@ -18,13 +21,45 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && inputs.rights_and_privacy_approved == true && inputs.approved_sha == github.sha
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (inputs.rights_and_privacy_approved == true && inputs.approved_sha == github.sha))
+    outputs:
+      revision: ${{ steps.approval.outputs.revision }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Validate explicit release approval
+        id: approval
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          MANUAL_SHA: ${{ inputs.approved_sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = push ]; then
+            REVISION="$(node -e 'const r=require("./.github/pages-release.json"); if(r.schemaVersion!==1 || r.ownerAuthorized!==true || r.scope!=="existing-runtime-public-preview" || !/^[a-f0-9]{40}$/.test(r.approvedSha)) process.exit(1); console.log(r.approvedSha)')"
+            test "$REVISION" = "$BEFORE"
+            test "$REVISION" = "$(git rev-parse HEAD^1)"
+            # No new application/content changes may ride on a launch-control push.
+            git diff --name-only "$REVISION" "$GITHUB_SHA" | while IFS= read -r file; do
+              case "$file" in
+                .github/pages-release.json|.github/workflows/public-pages-release.yml) ;;
+                *) echo "Unapproved launch-control change: $file" >&2; exit 1;;
+              esac
+            done
+          else
+            REVISION="$MANUAL_SHA"
+            test "$REVISION" = "$GITHUB_SHA"
+          fi
+          [[ "$REVISION" =~ ^[a-f0-9]{40}$ ]]
+          echo "revision=$REVISION" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.approval.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -42,10 +77,37 @@ jobs:
           cp -R "$NATIVE_DIR/node_modules/lightningcss-linux-x64-gnu" node_modules/
           rm -rf "$NATIVE_DIR"
       - run: npm run check
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/public-demo.spec.ts --retries=0
+      - name: Install Chromium
+        run: |
+          for source in /etc/apt/sources.list.d/*; do
+            if sudo grep -q 'dl.google.com/linux/chrome' "$source" 2>/dev/null; then sudo rm -f "$source"; fi
+          done
+          sudo rm -rf /var/lib/apt/lists/*
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then exit 0; fi
+            test "$attempt" -lt 3 || exit 1
+            sudo rm -rf /var/lib/apt/lists/*
+            sleep 10
+          done
+      - run: npx playwright test e2e/public-demo.spec.ts e2e/hindi-first-play.spec.ts --retries=0
       - name: Verify repository subpath before deployment
         run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
+      - name: Add public release provenance, privacy and licence notices
+        env:
+          REVISION: ${{ steps.approval.outputs.revision }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          printf '%s\n' "$REVISION" > dist/release-revision.txt
+          cp docs/PRIVACY.md dist/privacy.txt
+          cp LICENSE_SCOPE.md dist/licence-scope.txt
+          cp LICENSE dist/software-licence.txt
+          test -s dist/THIRD_PARTY_ASSETS.txt
+          test -s dist/assets/open/fluent/LICENSE-MIT.txt
+          if find dist -type f \( -iname '*.pdf' -o -iname '*.epub' -o -iname '*.docx' -o -iname '*.key' -o -iname '*.jks' -o -iname '*.keystore' \) -print -quit | grep -q .; then
+            echo 'Unexpected restricted source/document/key file in public build' >&2
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -62,3 +124,38 @@ jobs:
       - name: Deploy approved Pages build
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify deployed revision and public notices over HTTPS
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+          REVISION: ${{ needs.build.outputs.revision }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          const base = new URL(process.env.SITE.replace(/\/?$/, '/'));
+          assert.equal(base.protocol, 'https:');
+          let last;
+          for (let attempt = 0; attempt < 12; attempt++) {
+            try {
+              const read = async (path) => {
+                const result = await fetch(new URL(path, base), { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+                assert.ok(result.ok, path + ' HTTP ' + result.status);
+                return result.text();
+              };
+              assert.equal((await read('release-revision.txt')).trim(), process.env.REVISION);
+              const html = await read('');
+              const script = html.match(/<script[^>]*src=["']([^"']+\.js)["']/i)?.[1];
+              assert.ok(script, 'Missing application entry script');
+              assert.ok(new URL(script, base).href.startsWith(base.href), 'Entry escaped site path');
+              assert.ok((await read(script)).length > 1000);
+              assert.ok((await read('privacy.txt')).includes('KidsPlay privacy'));
+              assert.ok((await read('THIRD_PARTY_ASSETS.txt')).includes('MIT'));
+              console.log('Published and verified exact revision', process.env.REVISION, base.href);
+              process.exit(0);
+            } catch (error) {
+              last = error;
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+          }
+          throw last;
+          NODE
