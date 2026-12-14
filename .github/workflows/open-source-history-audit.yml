@@ -1,5 +1,10 @@
 name: Open-source history audit
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/open-source-history-audit.yml'
+      - 'scripts/history-risk-inventory.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +29,7 @@ jobs:
           report="$(mktemp)"
           trap 'rm -f "$report"' EXIT
           set +e
-          docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --log-opts="--all" --redact=100 --no-banner >"$report" 2>&1
+          docker run --rm --network none -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --log-opts="--all" --redact=100 --no-banner >"$report" 2>&1
           code=$?
           set -e
           if [ "$code" -ne 0 ]; then

@@ -23,12 +23,46 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Install locked dependencies
-        run: npm ci --no-audit --no-fund
+      - name: Install dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          ROLLDOWN_VERSION="$(node -p "require('./node_modules/rolldown/package.json').version")"
+          LIGHTNINGCSS_VERSION="$(node -p "require('./node_modules/lightningcss/package.json').version")"
+          NATIVE_DIR="$(mktemp -d)"
+          npm install --prefix "$NATIVE_DIR" --no-save --package-lock=false --no-audit --no-fund \
+            "@rolldown/binding-linux-x64-gnu@$ROLLDOWN_VERSION" \
+            "lightningcss-linux-x64-gnu@$LIGHTNINGCSS_VERSION"
+          mkdir -p node_modules/@rolldown
+          rm -rf node_modules/@rolldown/binding-linux-x64-gnu node_modules/lightningcss-linux-x64-gnu
+          cp -R "$NATIVE_DIR/node_modules/@rolldown/binding-linux-x64-gnu" node_modules/@rolldown/
+          cp -R "$NATIVE_DIR/node_modules/lightningcss-linux-x64-gnu" node_modules/
+          rm -rf "$NATIVE_DIR"
+
+      - name: Install Chromium
+        shell: bash
+        run: |
+          # GitHub's Ubuntu image also carries the Google Chrome apt source. Playwright
+          # does not need it, and an out-of-sync Chrome mirror must not block Chromium.
+          for source in /etc/apt/sources.list.d/*; do
+            if sudo grep -q 'dl.google.com/linux/chrome' "$source" 2>/dev/null; then
+              sudo rm -f "$source"
+            fi
+          done
+          sudo rm -rf /var/lib/apt/lists/*
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Chromium dependency install failed on attempt $attempt; refreshing apt metadata before retry."
+            sudo rm -rf /var/lib/apt/lists/*
+            sleep 10
+          done
+
       - name: Build web candidate
         run: npm run build
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
       - name: Verify representative child journey
         run: npx playwright test e2e/public-demo.spec.ts --retries=0
       - name: Generate release inventory
@@ -43,7 +77,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: kidsplay-demo-screenshots
-          path: node_modules/.cache/kidsplay-playwright/results/**/{home,first-play}.png
+          path: |
+            node_modules/.cache/kidsplay-playwright/results/**/home.png
+            node_modules/.cache/kidsplay-playwright/results/**/first-play.png
           if-no-files-found: error
       - name: Upload inventory
         uses: actions/upload-artifact@v7
