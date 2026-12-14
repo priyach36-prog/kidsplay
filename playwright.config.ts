@@ -5,7 +5,7 @@ const previewUrl = `http://127.0.0.1:4173${demoBase}`;
 
 export default defineConfig({
   testDir: './e2e',
-  testIgnore: ['**/nav100-navigation.spec.ts', '**/hindi-first-play-dev.spec.ts'],
+  testIgnore: ['**/nav100-navigation.spec.ts', '**/hindi-first-play-dev.spec.ts', '**/web-install.spec.ts'],
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

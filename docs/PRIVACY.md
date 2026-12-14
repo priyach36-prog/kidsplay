@@ -10,7 +10,7 @@ The current local learning design does not require advertising, analytics, a clo
 
 ## Website hosting
 
-A static host necessarily receives ordinary connection information (such as IP address, requested resource and browser information). If hosted on GitHub Pages, GitHub's own privacy terms apply to its hosting: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement. The final live host and its network behavior must be checked before representing this notice as complete for that deployment.
+A static host necessarily receives ordinary connection information (such as IP address, requested resource and browser information). If hosted on GitHub Pages, GitHub's own privacy terms apply to its hosting: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement. If Cloudflare Pages is chosen, its hosting privacy policy applies: https://www.cloudflare.com/privacypolicy/. The browser installable build caches only versioned public application resources; it does not cache profiles or transmit learning progress. The final live host and its network behavior must be checked before representing this notice as complete for that deployment.
 
 ## Clearing information
 
