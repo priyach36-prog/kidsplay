@@ -5,7 +5,7 @@ import { getTopicStudioActivityRefs, loadLearningStudioQuestion } from '../src/e
 const cases = [
   {
     "activityId": "studio.fractions.pattern-garden",
-    "section": "fractions.same-half",
+    "section": "fractions.make-and-share",
     "topic": "learn.fractions",
     "questionId": "fractions.studio.pattern-garden.001"
   },

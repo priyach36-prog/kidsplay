@@ -418,7 +418,8 @@
       "minDepth": "d2_early_primary",
       "activityRefs": [
         "studio.fractions.dosa",
-        "studio.fractions.garden"
+        "studio.fractions.garden",
+        "studio.fractions.pattern-garden"
       ]
     },
     {
@@ -449,8 +450,7 @@
       "activityRefs": [
         "studio.fractions.equal-shares",
         "studio.fractions.half-six",
-        "studio.fractions.half-eight",
-        "studio.fractions.pattern-garden"
+        "studio.fractions.half-eight"
       ]
     },
     {
