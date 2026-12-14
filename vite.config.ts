@@ -14,6 +14,7 @@ const membershipRoot = `${normalizePath(resolve(projectRoot, 'content/profile-me
 const curriculumRuntimeRoot = `${normalizePath(resolve(projectRoot, 'content/curriculum-runtime'))}/`;
 const resolvedMembershipPath = normalizePath(resolve(projectRoot, 'content/index/__generated-profile-memberships.json'));
 const forestWorldDepthPath = normalizePath(resolve(projectRoot, 'content/forest/world-depth.json'));
+const learningStudioRegistryPath = normalizePath(resolve(projectRoot, 'content/experience/learning-studios.json'));
 const firstPlayRuntimePath = normalizePath(resolve(projectRoot, 'content/runtime/first-play-production.json'));
 const runtimeJsonPrefix = '\0kidsplay-runtime-json:';
 const vitestPool: 'threads' | 'forks' = process.platform === 'win32' ? 'threads' : 'forks';
@@ -29,7 +30,8 @@ function isRuntimeContentJson(id: string): boolean {
     || cleanId.startsWith(curriculumRuntimeRoot)
     || cleanId === resolvedMembershipPath
     || cleanId === forestWorldDepthPath
-    || cleanId === firstPlayRuntimePath;
+    || cleanId === firstPlayRuntimePath
+    || cleanId === learningStudioRegistryPath;
 }
 
 function runtimeAssetName(cleanId: string): string {
@@ -76,7 +78,9 @@ function runtimeJsonAssetPlugin(): Plugin {
 
       const authoredSource = await readFile(cleanId, 'utf8');
       const sourceLabel = normalizePath(relative(projectRoot, cleanId));
-      const source = projectRuntimeQuestionJson(authoredSource, sourceLabel);
+      const source = cleanId === learningStudioRegistryPath
+        ? JSON.stringify(JSON.parse(authoredSource))
+        : projectRuntimeQuestionJson(authoredSource, sourceLabel);
       const referenceId: string = this.emitFile({
         type: 'asset',
         name: runtimeAssetName(cleanId),

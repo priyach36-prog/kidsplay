@@ -119,6 +119,8 @@ const contentAssetBudgets = [
   { prefix: 'runtime-studio-reuse-', expectedCount: 1, maxRawBytes: 6 * 1024, maxGzipBytes: 2 * 1024 },
   { prefix: 'runtime-studio-closure-', expectedCount: 1, maxRawBytes: 3 * 1024, maxGzipBytes: 1.2 * 1024 },
   // Four original practice-only activities, isolated from existing data budgets.
+  // The studio registry is data, not executable JavaScript; retain a separate bounded budget.
+  { prefix: 'runtime-learning-studios-', expectedCount: 1, maxRawBytes: 12 * 1024, maxGzipBytes: 3 * 1024 },
   { prefix: 'runtime-open-learning-studios-', expectedCount: 1, maxRawBytes: 5 * 1024, maxGzipBytes: 2 * 1024 },
   { prefix: 'runtime-__generated-story-studios-', expectedCount: 1, maxRawBytes: 4 * 1024, maxGzipBytes: 1.5 * 1024 }
 ];
