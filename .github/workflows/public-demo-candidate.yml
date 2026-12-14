@@ -8,8 +8,15 @@ on:
       - 'src/runtime/childAudio.ts'
       - 'src/presentation/assetRegistry.ts'
       - 'e2e/public-demo.spec.ts'
+      - 'e2e/web-install.spec.ts'
+      - 'web/**'
+      - 'scripts/prepare-web-distribution.mjs'
+      - 'package.json'
+      - 'docs/PRIVACY.md'
+      - 'docs/PARENTS_AND_TEACHERS.md'
       - 'e2e/helpers/childJourney.ts'
       - 'playwright.config.ts'
+      - 'playwright.web.config.ts'
       - 'scripts/release-inventory.mjs'
       - 'scripts/file-rights-inventory.mjs'
       - 'src/experience/firstPlayHindi.ts'
@@ -71,11 +78,11 @@ jobs:
           done
 
       - name: Build web candidate
-        run: npm run build
+        run: npm run build:web
       - name: Verify representative child journey
-        run: npx playwright test e2e/public-demo.spec.ts e2e/hindi-first-play.spec.ts --retries=0
+        run: npx playwright test --config playwright.web.config.ts e2e/public-demo.spec.ts e2e/hindi-first-play.spec.ts e2e/web-install.spec.ts --retries=0
       - name: Verify static hosting under repository subpath
-        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
+        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test --config playwright.web.config.ts e2e/public-demo.spec.ts e2e/web-install.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
       - name: Verify Hindi production boundary and supervised development pilot
         run: |
           npx playwright test --config playwright.hindi.config.ts --retries=0

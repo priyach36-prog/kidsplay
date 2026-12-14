@@ -34,6 +34,10 @@ The browser candidate build and representative synthetic child journey passed at
 
 [Capture provenance and screenshots](docs/SCREENSHOTS.md). Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
 
+## Web installation and hosting
+
+Use [the web release instructions](docs/PUBLIC_RELEASE.md) to prepare an installable browser candidate and test offline reload. Hosting and a custom domain are optional; Google Play registration is not required for web installation. A public release is still subject to rights, privacy and release approval.
+
 ## Get started
 
 Requirements: Git, Node.js 22 (as used in CI), npm.
@@ -49,7 +53,8 @@ Open the local URL printed by Vite. No paid API key is required for the core loc
 
 ```sh
 npm run check      # content validation, typecheck, build, bundle budget, behavior tests
-npm run build      # production web build
+npm run build      # native-compatible production runtime
+npm run build:web  # installable browser distribution (offline cache candidate)
 npm run preview    # preview production build
 npx playwright install chromium
 npm run test:e2e   # browser journeys

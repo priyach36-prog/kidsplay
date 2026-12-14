@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test';
+test('browser install manifest, offline reload and parent resources', async ({ page, context, request }, testInfo) => {
+  const base = testInfo.project.use.baseURL!;
+  const manifestResponse = await request.get(new URL('manifest.webmanifest', base).href);
+  expect(manifestResponse.ok()).toBe(true);
+  const manifest = await manifestResponse.json();
+  expect(manifest.display).toBe('standalone');
+  expect(manifest.start_url).toBe('./');
+  for (const icon of manifest.icons) {
+    const response = await request.get(new URL(icon.src, base).href);
+    expect(response.ok()).toBe(true);
+    expect((await response.body()).subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a');
+  }
+  await page.goto(new URL('parents.html',base).href);
+  await expect(page.getByRole('status')).toContainText('Offline files ready',{timeout:90_000});
+  await page.getByRole('link',{name:'Play KidsPlay'}).click();
+  await expect(page.getByRole('heading',{name:'Forest Explorer Trail'})).toBeVisible();
+  await context.setOffline(true);
+  try {
+    await page.reload();
+    await expect(page.getByRole('heading',{name:'Forest Explorer Trail'})).toBeVisible();
+    await page.getByLabel('Open child navigation').click();
+    await page.getByRole('button',{name:'Open practice activities'}).click();
+    await page.getByRole('button',{name:'Start First Play sampler'}).click();
+    await page.getByRole('button',{name:'Dog',exact:true}).click();
+    await expect(page.locator('[data-first-play-mode="first_play"]')).toHaveAttribute('data-feedback','discovery');
+    await page.goto(new URL('privacy.html',base).href);
+    await expect(page.getByRole('heading',{name:'Information stored on your device'})).toBeVisible();
+  } finally { await context.setOffline(false); }
+});

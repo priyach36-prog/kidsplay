@@ -42,10 +42,11 @@ jobs:
           cp -R "$NATIVE_DIR/node_modules/lightningcss-linux-x64-gnu" node_modules/
           rm -rf "$NATIVE_DIR"
       - run: npm run check
+      - run: node scripts/prepare-web-distribution.mjs
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test e2e/public-demo.spec.ts --retries=0
+      - run: npx playwright test --config playwright.web.config.ts e2e/public-demo.spec.ts e2e/web-install.spec.ts --retries=0
       - name: Verify repository subpath before deployment
-        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
+        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test --config playwright.web.config.ts e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
