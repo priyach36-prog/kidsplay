@@ -9,6 +9,11 @@ on:
       - 'src/presentation/assetRegistry.ts'
       - 'e2e/public-demo.spec.ts'
       - 'scripts/release-inventory.mjs'
+      - 'scripts/file-rights-inventory.mjs'
+      - 'src/experience/firstPlayHindi.ts'
+      - 'src/ui/FirstPlayViewport.svelte'
+      - 'e2e/hindi-first-play*.spec.ts'
+      - 'playwright.hindi.config.ts'
   workflow_dispatch:
 permissions:
   contents: read
@@ -65,8 +70,14 @@ jobs:
         run: npm run build
       - name: Verify representative child journey
         run: npx playwright test e2e/public-demo.spec.ts --retries=0
+      - name: Verify Hindi production boundary and supervised development pilot
+        run: |
+          npx playwright test e2e/hindi-first-play.spec.ts --retries=0
+          npx playwright test --config playwright.hindi.config.ts --retries=0
       - name: Generate release inventory
-        run: node scripts/release-inventory.mjs > release-inventory.json
+        run: |
+          node scripts/release-inventory.mjs > release-inventory.json
+          node scripts/file-rights-inventory.mjs > file-rights-inventory.json
       - name: Upload verified candidate (not a public deployment)
         uses: actions/upload-artifact@v7
         with:
@@ -85,4 +96,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: kidsplay-release-inventory
-          path: release-inventory.json
+          path: |
+            release-inventory.json
+            file-rights-inventory.json

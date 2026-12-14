@@ -54,6 +54,16 @@ describe('reusable learning studios and existing topic placements', () => {
     expect([...homes].sort()).toEqual(['learn.earth','learn.food','learn.healthy-safe','learn.homes-clothes','learn.human-body','learn.lion','learn.plants']);
   });
 
+  it('binds the creative and practical sharing candidates to existing practice studios', async () => {
+    expect(getTopicStudioActivityRefs('learn.fractions','fractions.same-half','d2_early_primary')).toContain('studio.fractions.pattern-garden');
+    expect(getTopicStudioActivityRefs('learn.fractions','fractions.share-with-friends','d2_early_primary')).toContain('studio.collections.picnic-share');
+    const picture = await loadLearningStudioQuestion('studio.fractions.pattern-garden');
+    const picnic = await loadLearningStudioQuestion('studio.collections.picnic-share');
+    expect(picture.evidencePolicy).toBe('practice_only');
+    expect(picnic.evidencePolicy).toBe('practice_only');
+    expect(picture.interaction.type).toBe('equal_parts');
+    expect(picnic.interaction.type).toBe('collection_count');
+  });
   it('keeps deeper fraction examples out of the introductory depth', () => {
     expect(getTopicStudioActivityRefs('learn.fractions','fractions.make-and-share','d1_preschool')).toEqual([]);
     expect(getTopicStudioActivityRefs('learn.fractions','fractions.make-and-share','d2_early_primary')).toHaveLength(2);
