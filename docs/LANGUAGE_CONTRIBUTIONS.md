@@ -18,3 +18,7 @@ These independently drafted strings require native-speaking educator review for 
 
 ## Integration rules
 Use stable concept and answer IDs independent of text. Keep language/locale tags, pronunciation and grapheme/phoneme authority explicit. Do not translate phonics or word puzzles mechanically across scripts: review segmentation, script shaping, input, answer semantics and local speech availability. A missing translation must not masquerade as accepted local-language learning. Avoid a duplicate evaluator/progress store. Start with one existing First Play flow, prove matching/labels/audio and reduced-motion/touch behavior, then expand through existing content contracts. Record original authorship, review and licence.
+
+## Hindi First Play implementation candidate
+
+A development-only launcher in Play now projects seven existing activities into Hindi: two touch discoveries, two visual recognition activities, two matching activities and one bucket cause/effect activity. It reuses the exact source IDs, visual references, evaluator and non-mastering policy; no English letter activity is translated. Hindi prompts use local/offline voice if installed and visual cues are available independently of speech. This is a supervised draft, not proof of Hindi audio quality or a Hindi literacy curriculum. Launch with npm run dev; the production build hides the launcher until native-speaking educator and physical-device review. Bengali remains a glossary draft.

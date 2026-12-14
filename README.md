@@ -28,7 +28,11 @@ These are implemented surfaces, mechanics or pilots, not a claim that every acti
 
 [Browser and Android release instructions](docs/PUBLIC_RELEASE.md) · [Release audit](docs/RELEASE_AUDIT.md)
 
-A public playable release is not yet verified. The candidate workflow is designed to produce a web build and genuine synthetic gameplay screenshots; no mock screenshots are presented as the application. Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
+The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). A hosted public release is still pending.
+
+![Actual First Play gameplay from the browser candidate](docs/screenshots/first-play.webp)
+
+[Capture provenance and screenshots](docs/SCREENSHOTS.md). Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
 
 ## Get started
 

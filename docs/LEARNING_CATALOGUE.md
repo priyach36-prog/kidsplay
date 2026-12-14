@@ -19,3 +19,7 @@ The manifest registers single choice, word-bank fill, drag to target, collection
 
 ## Scope and readiness
 The free pack registry and grade profiles are distinct from actual reviewed learning coverage. Some profiles are unverified scaffolds, some content is editorial-only, and not all mechanics have real-child approval. Use the existing canonical graph and NAV100 discovery projection before adding any new catalogue store or taxonomy.
+
+## New learning candidates
+
+The fraction studio now includes a colour-picture allocation and four-friend picnic sharing draft, reusing existing equal-parts and collection-count engines and practice-only evidence. These are engineering candidates pending editorial and browser acceptance, not additional assessment coverage. See the parent and printable guides for additional creative and practical-life activities.

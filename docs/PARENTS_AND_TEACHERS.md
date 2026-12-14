@@ -16,3 +16,12 @@ Use a nickname or no name where possible. Never share identifying screenshots, n
 
 ## Printable activities
 Open [Printable activities](PRINTABLE_ACTIVITIES.md) for independent no-screen play and use the existing print_cards output engine for generated cards. For example, after npm ci and npm run compile:content, run npm run render:profile-output -- --profile=SOF_INDIA_CLASS2 --engine=print_cards@1. Open the generated HTML in content/output/ and print it. Profile labels do not establish official exam endorsement or complete curriculum coverage.
+
+## Small group lesson ideas
+
+- Mathematics: give two groups the same number of large paper counters, ask them to create different equal-share arrangements, then compare explanations.
+- Creativity: tell a three-picture story with more than one valid ending. Keep this exploration outside mastery and let the child narrate in their preferred language.
+- Everyday life: role-play packing for a supervised outing, discussing why different items are useful. Avoid treating a family-specific routine as universal.
+- Multilingual: an adult may say a known familiar word in Hindi or their home language and invite a child to point to the matching picture. Do not claim a reviewed phonics mapping based on translated English spelling.
+
+Observe independent action, prompted action and exploration separately. Record anonymised observations only; let the child stop freely.

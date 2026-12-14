@@ -13,3 +13,9 @@ Before public distribution: complete rights and privacy review, review dependenc
 The existing [Android Debug APK workflow](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml) builds and uploads a debug APK and performs automated packaged smoke checks. Select a successful main run and download its APK artifact for internal testing; verify the exact revision against [#33](https://github.com/sahnishant/kidsplay/issues/33). This is not a signed distribution release. No actual public release is established yet.
 
 For a signed public release, use a stable application ID, approved version, protected release signing key (never commit it), verified APK/AAB hashes, device acceptance, rights/privacy clearance and changelog. Publish the accepted artifact on GitHub Releases; do not present a debug APK as production or overwrite a previously published release.
+
+## Exact-head evidence and deployment gate
+
+The browser candidate at 9c423289cad2668cc9cc68415e0766e3992294e7 passed and produced [dist artifact](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062), [screenshots](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394) and [inventory](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776502113). Artifacts are temporary; they are not a hosted service.
+
+After rights and privacy review, enable GitHub Pages with GitHub Actions as source. Dispatch the manual Public Pages release workflow on main with the exact approved SHA and approval confirmation. It builds and tests the chosen revision before deployment; environment approval and repository Pages settings remain maintainer responsibilities. The candidate can be tested locally without deployment.
