@@ -47,6 +47,7 @@ describe('open learning studio practice admission', () => {
       good = { assignments:Object.fromEntries(ids.map((id,i)=>[id,targets[i%targets.length]])) };
       bad = { assignments:Object.fromEntries(ids.map(id=>[id,targets[0]])) };
     } else if (question.interaction.type === 'sequence_order') {
+      if (question.solution.type !== 'ordered_items') throw new Error('Expected ordered_items');
       const ids = question.solution.orderedItemIds;
       good = {orderedItemIds:ids};
       bad = {orderedItemIds:[...ids].reverse()};

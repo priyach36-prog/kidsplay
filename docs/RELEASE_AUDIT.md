@@ -31,3 +31,5 @@ Generate a file-by-file review queue with `node scripts/file-rights-inventory.mj
 ## Maintainer release authorization
 
 Maintainer authorized proceeding on 2026-12-14. This authorizes release preparation and the explicit first-party content designation in LICENSE_SCOPE.md, not third-party rights, a fabricated human review or bypassing physical evidence. The file inventory still flags unresolved paths. A scoped privacy notice and protected signing candidate workflow have been added. The exact previous head 184ae4b passed graph and history checks, but production builds failed core gzip by a rounded sub-0.05 KiB. Subsequent source optimization is under qualification; existing budget thresholds remain unchanged.
+
+The four new original studio questions reside in content/questions/open-learning-studios.json (superseding the earlier candidate fixture). Their first-party expression is designated CC BY 4.0; editorial review and runtime qualification are separate. No textbook wording, artwork, source PDFs or official assessment content were added.
