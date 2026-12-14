@@ -25,3 +25,7 @@ Open [Printable activities](PRINTABLE_ACTIVITIES.md) for independent no-screen p
 - Multilingual: an adult may say a known familiar word in Hindi or their home language and invite a child to point to the matching picture. Do not claim a reviewed phonics mapping based on translated English spelling.
 
 Observe independent action, prompted action and exploration separately. Record anonymised observations only; let the child stop freely.
+
+## Using the new studio candidates
+
+In the existing topic routes, look for Design a colour picture and Share a picnic (Fractions), Follow a water droplet (Earth), and Wash your hands (Healthy and Safe). These are candidate guided-practice experiences, not assessments. Encourage explanation and experimentation; the game should never be used to diagnose ability or replace adult supervision. The printable alternatives require no account or progress tracking.

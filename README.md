@@ -28,7 +28,7 @@ These are implemented surfaces, mechanics or pilots, not a claim that every acti
 
 [Browser and Android release instructions](docs/PUBLIC_RELEASE.md) · [Release audit](docs/RELEASE_AUDIT.md)
 
-The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). [Download the tested Android debug candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620304/artifacts/16777755567) for evaluation. A hosted public release and distribution-signed Android release are still pending.
+The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). [Download the tested Android debug candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620304/artifacts/16777755567) for evaluation. **[Play the live KidsPlay preview](https://sahnishant.github.io/kidsplay/).** The first approved deployment passed live HTTPS checks. A distribution-signed Android release is still pending.
 
 ![Actual First Play gameplay from the browser candidate](docs/screenshots/first-play.webp)
 
