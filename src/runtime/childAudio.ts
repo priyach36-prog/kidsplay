@@ -393,7 +393,7 @@ export function playChildAudio(request: ChildAudioRequest): ChildAudioPlaybackRe
 
   if (isBundledChildAudioPath(request.bundledSrc) && typeof Audio !== 'undefined') {
     try {
-      const media = new Audio(publicAssetUrl(request.bundledSrc.trim(), import.meta.env.PROD ? import.meta.env.BASE_URL : '/'));
+      const media = new Audio(publicAssetUrl(request.bundledSrc.trim()));
       media.preload = 'auto';
       activeMedia = media;
       void media.play().catch(() => {
@@ -431,7 +431,7 @@ export async function playRequiredBundledAudio(bundledSrc: string, enabled = tru
   stopChildAudio();
   if (!enabled || !isBundledChildAudioPath(bundledSrc) || typeof Audio === 'undefined') return false;
   try {
-    const media = new Audio(publicAssetUrl(bundledSrc.trim(), import.meta.env.PROD ? import.meta.env.BASE_URL : '/'));
+    const media = new Audio(publicAssetUrl(bundledSrc.trim()));
     activeMedia = media;
     await media.play();
     return activeMedia === media;
