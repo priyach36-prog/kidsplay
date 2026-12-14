@@ -1,0 +1,18 @@
+{
+  "id": "free.science-predictions.1",
+  "kind": "learning_pack",
+  "title": "Science Lab: Predict & Discover",
+  "description": "Predict what happens with light, shadows, melting and temperature. Explore safe observations with an adult.",
+  "status": "prototype",
+  "actionLabel": "Make a prediction",
+  "catalogVisible": true,
+  "access": {
+    "type": "free"
+  },
+  "questionRefs": [
+    "science.predict.light.001",
+    "science.predict.shadow.001",
+    "science.predict.melt.001",
+    "science.predict.measure.001"
+  ]
+}

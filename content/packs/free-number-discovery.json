@@ -1,0 +1,20 @@
+{
+  "id": "free.number-discovery.1",
+  "kind": "learning_pack",
+  "title": "Number Playground",
+  "description": "Add, subtract, build tens, count equal groups and explore pretend money and length.",
+  "status": "prototype",
+  "actionLabel": "Play with numbers",
+  "catalogVisible": true,
+  "access": {
+    "type": "free"
+  },
+  "questionRefs": [
+    "math.play.add-fruit.001",
+    "math.play.take-away.001",
+    "math.play.tens-ones.001",
+    "math.play.groups.001",
+    "math.play.shop-change.001",
+    "math.play.path-length.001"
+  ]
+}
