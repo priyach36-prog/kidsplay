@@ -44,6 +44,8 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test e2e/public-demo.spec.ts --retries=0
+      - name: Verify repository subpath before deployment
+        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

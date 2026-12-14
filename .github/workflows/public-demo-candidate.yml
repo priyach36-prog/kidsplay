@@ -8,6 +8,8 @@ on:
       - 'src/runtime/childAudio.ts'
       - 'src/presentation/assetRegistry.ts'
       - 'e2e/public-demo.spec.ts'
+      - 'e2e/helpers/childJourney.ts'
+      - 'playwright.config.ts'
       - 'scripts/release-inventory.mjs'
       - 'scripts/file-rights-inventory.mjs'
       - 'src/experience/firstPlayHindi.ts'
@@ -71,10 +73,11 @@ jobs:
       - name: Build web candidate
         run: npm run build
       - name: Verify representative child journey
-        run: npx playwright test e2e/public-demo.spec.ts --retries=0
+        run: npx playwright test e2e/public-demo.spec.ts e2e/hindi-first-play.spec.ts --retries=0
+      - name: Verify static hosting under repository subpath
+        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
       - name: Verify Hindi production boundary and supervised development pilot
         run: |
-          npx playwright test e2e/hindi-first-play.spec.ts --retries=0
           npx playwright test --config playwright.hindi.config.ts --retries=0
       - name: Generate release inventory
         run: |

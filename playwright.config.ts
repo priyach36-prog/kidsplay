@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const demoBase = process.env.KIDSPLAY_DEMO_SUBPATH === '1' ? '/kidsplay/' : '/';
+const previewUrl = `http://127.0.0.1:4173${demoBase}`;
+
 export default defineConfig({
   testDir: './e2e',
   testIgnore: ['**/nav100-navigation.spec.ts', '**/hindi-first-play-dev.spec.ts'],
@@ -10,7 +13,7 @@ export default defineConfig({
   reporter: 'line',
   outputDir: 'node_modules/.cache/kidsplay-playwright/results',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: previewUrl,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure'
@@ -22,8 +25,8 @@ export default defineConfig({
     }
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
+    command: `npm run preview -- --host 127.0.0.1 --port 4173${demoBase === '/' ? '' : ' --base /kidsplay/'}`,
+    url: previewUrl,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000
   }
