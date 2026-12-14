@@ -32,7 +32,7 @@ The browser candidate build and representative synthetic child journey passed at
 
 ![Actual First Play gameplay from the browser candidate](docs/screenshots/first-play.webp)
 
-[Capture provenance and screenshots](docs/SCREENSHOTS.md). Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
+[Capture provenance and screenshots](docs/SCREENSHOTS.md) · [Gameplay demonstration (WebM)](docs/screenshots/first-play-demo.webm). Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
 
 ## Web installation and hosting
 
