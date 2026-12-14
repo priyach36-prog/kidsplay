@@ -33,10 +33,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
       - name: Install dependencies
@@ -91,13 +91,13 @@ jobs:
           node scripts/release-inventory.mjs > release-inventory.json
           node scripts/file-rights-inventory.mjs > file-rights-inventory.json
       - name: Upload verified candidate (not a public deployment)
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: kidsplay-web-candidate
           path: dist/
           if-no-files-found: error
       - name: Upload synthetic screenshots
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: kidsplay-demo-screenshots
           path: |
@@ -105,7 +105,7 @@ jobs:
             node_modules/.cache/kidsplay-playwright/results/**/first-play.png
           if-no-files-found: error
       - name: Upload inventory
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: kidsplay-release-inventory
           path: |
