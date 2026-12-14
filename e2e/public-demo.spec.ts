@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openCleanApp } from './helpers/childJourney';
 
-test.use({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' });
+test.use({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
 
 test('fresh child journey has no external requests; capture real synthetic screenshots', async ({ page, context }, testInfo) => {
   const external = new Set<string>();

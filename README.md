@@ -28,11 +28,15 @@ These are implemented surfaces, mechanics or pilots, not a claim that every acti
 
 [Browser and Android release instructions](docs/PUBLIC_RELEASE.md) · [Release audit](docs/RELEASE_AUDIT.md)
 
-The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). [Download the tested Android debug candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620304/artifacts/16777755567) for evaluation. **[Play the live KidsPlay preview](https://sahnishant.github.io/kidsplay/).** The first approved deployment passed live HTTPS checks. A distribution-signed Android release is still pending.
+The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). [Download the tested Android debug candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620304/artifacts/16777755567) for evaluation. A hosted public release and distribution-signed Android release are still pending.
 
 ![Actual First Play gameplay from the browser candidate](docs/screenshots/first-play.webp)
 
 [Capture provenance and screenshots](docs/SCREENSHOTS.md). Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
+
+## Web installation and hosting
+
+Use [the web release instructions](docs/PUBLIC_RELEASE.md) to prepare an installable browser candidate and test offline reload. Hosting and a custom domain are optional; Google Play registration is not required for web installation. A public release is still subject to rights, privacy and release approval.
 
 ## Get started
 
@@ -49,7 +53,8 @@ Open the local URL printed by Vite. No paid API key is required for the core loc
 
 ```sh
 npm run check      # content validation, typecheck, build, bundle budget, behavior tests
-npm run build      # production web build
+npm run build      # native-compatible production runtime
+npm run build:web  # installable browser distribution (offline cache candidate)
 npm run preview    # preview production build
 npx playwright install chromium
 npm run test:e2e   # browser journeys
@@ -90,3 +95,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md), [learning contribution guide](doc
 Original KidsPlay software within the [licence scope](LICENSE_SCOPE.md) is MIT-licensed. Educational datasets, third-party artwork, audio and referenced curriculum material have separate rights or are pending clearance; public visibility does not confer permission to reuse every file. See [source policy](docs/ASSET_SOURCES.md) and [licence scope](LICENSE_SCOPE.md).
 
 Our product principles are local-first progress, age-appropriate design, no behavioural advertising, no child-facing public messaging and no manipulative reward loops. These are design commitments, not a certification of legal compliance or an assertion that every build has undergone a privacy audit. Read [child safety](docs/CHILD_SAFETY.md) and [security reporting](SECURITY.md).
+
+## Live preview
+
+[Play KidsPlay online](https://sahnishant.github.io/kidsplay/).

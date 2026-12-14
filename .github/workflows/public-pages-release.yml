@@ -89,9 +89,6 @@ jobs:
             sudo rm -rf /var/lib/apt/lists/*
             sleep 10
           done
-      - run: npx playwright test e2e/public-demo.spec.ts e2e/hindi-first-play.spec.ts --retries=0
-      - name: Verify repository subpath before deployment
-        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
       - name: Add public release provenance, privacy and licence notices
         env:
           REVISION: ${{ steps.approval.outputs.revision }}
@@ -107,6 +104,17 @@ jobs:
           if find dist -type f \( -iname '*.pdf' -o -iname '*.epub' -o -iname '*.docx' -o -iname '*.key' -o -iname '*.jks' -o -iname '*.keystore' \) -print -quit | grep -q .; then
             echo 'Unexpected restricted source/document/key file in public build' >&2
             exit 1
+          fi
+      - name: Prepare approved browser distribution and test root/subpath
+        run: |
+          set -euo pipefail
+          if [ -f scripts/prepare-web-distribution.mjs ]; then
+            node scripts/prepare-web-distribution.mjs
+            npx playwright test --config playwright.web.config.ts --retries=0
+            KIDSPLAY_DEMO_SUBPATH=1 npx playwright test --config playwright.web.config.ts e2e/public-demo.spec.ts e2e/web-install.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
+          else
+            npx playwright test e2e/public-demo.spec.ts e2e/hindi-first-play.spec.ts --retries=0
+            KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
           fi
       - uses: actions/upload-pages-artifact@v3
         with:
