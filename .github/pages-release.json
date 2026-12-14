@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "approvedSha": "0e0e903910b8c3cc3c6f4a5d6c321637b8732955",
+  "approvedSha": "a999ae2356b129c44b693fa9071eb5a7bbb25f6b",
   "ownerAuthorized": true,
   "scope": "existing-runtime-public-preview",
   "authorizationDate": "2026-12-14",
   "evidence": {
-    "qualifiedHead": "128ea1493233ca047318257b9caa5f79dcba9f8f",
-    "qualifiedTree": "f5501ca92840003ea6c17f547d3f1bed090143b8",
-    "pr": 308,
-    "publicCandidateRun": 49333542171
+    "qualifiedHead": "25d8a82f0e898bbbf262d892f7ae98ccb864b60c",
+    "qualifiedTree": "db3b0fd8158f733ace0db9aa0849bcb82c040692",
+    "pr": 312,
+    "publicCandidateRun": 49336236800
   },
-  "limitations": "Owner-authorized preview of the existing runtime only; no blanket third-party relicensing, legal compliance, physical child acceptance or unreviewed Hindi activation. File-level evidence review continues under #307."
+  "limitations": "Installable web distribution of existing approved runtime; no new educational content or blanket third-party rights clearance. Browser offline tests are not real-device install acceptance. Physical acceptance and signing remain open."
 }
