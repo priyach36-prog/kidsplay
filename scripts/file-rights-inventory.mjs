@@ -4,7 +4,9 @@ const paths = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).spli
 const registry = JSON.parse(readFileSync('content/assets/registry.json','utf8'));
 const sources = new Map(registry.sources.map(source => [source.id, source]));
 const byAsset = new Map(registry.assets.map(asset => [asset.localPath, asset]));
+const designated = new Set(['docs/PRINTABLE_ACTIVITIES.md', 'docs/PARENTS_AND_TEACHERS.md', 'docs/learning-candidates/practice-studios.json']);
 const rows = paths.map(path => {
+  if (designated.has(path)) return { path, status: 'designated-first-party-content', licence: 'CC-BY-4.0', provenance: 'LICENSE_SCOPE.md', review: 'only first-party expression; preserve exclusions and draft status' };
   const asset = byAsset.get(path);
   if (asset) {
     const source = sources.get(asset.sourceId);

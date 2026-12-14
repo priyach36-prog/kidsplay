@@ -6,7 +6,7 @@ KidsPlay makes learning an adventure through interactive worlds, stories, puzzle
 
 Our mission is to make foundational learning freely accessible and enjoyable, including on modest devices and without a constant internet connection. Optional structured goal programmes, diagnostics and mock assessments may be offered separately; the open software and foundational learning mission are not dependent on purchasing them.
 
-[Run locally](#get-started) · [Learning experiences](#learning-experiences) · [Contribute](CONTRIBUTING.md) · [Project roadmap](docs/OPEN_LEARNING_ROADMAP.md) · [Safety](docs/CHILD_SAFETY.md) · [Licence](LICENSE_SCOPE.md)
+[Run locally](#get-started) · [Learning experiences](#learning-experiences) · [Contribute](CONTRIBUTING.md) · [Project roadmap](docs/OPEN_LEARNING_ROADMAP.md) · [Safety](docs/CHILD_SAFETY.md) · [Privacy](docs/PRIVACY.md) · [Licence](LICENSE_SCOPE.md)
 
 ## Learning experiences
 
@@ -28,7 +28,7 @@ These are implemented surfaces, mechanics or pilots, not a claim that every acti
 
 [Browser and Android release instructions](docs/PUBLIC_RELEASE.md) · [Release audit](docs/RELEASE_AUDIT.md)
 
-The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). A hosted public release is still pending.
+The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). [Download the tested Android debug candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620304/artifacts/16777755567) for evaluation. A hosted public release and distribution-signed Android release are still pending.
 
 ![Actual First Play gameplay from the browser candidate](docs/screenshots/first-play.webp)
 
