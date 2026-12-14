@@ -27,10 +27,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Use Node.js 22
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -76,7 +78,7 @@ jobs:
 
       - name: Upload generated tracked-state diagnostics on drift
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: generated-tracked-state-diagnostics
           path: |
@@ -90,42 +92,42 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload final live ranked priority queue
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: priority-vocabulary-visual-gap
           path: content/vocabulary-visuals/__generated-priority-gap.json
           if-no-files-found: error
 
       - name: Upload frozen reviewed-batch source queues
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: priority-vocabulary-review-sources
           path: content/vocabulary-visuals/__generated-priority-gap-pre-batch-*.json
           if-no-files-found: error
 
       - name: Upload generated reviewed semantic projections
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: priority-vocabulary-reviewed-batches
           path: content/vocabulary-visuals/batches/__generated-priority-*.json
           if-no-files-found: error
 
       - name: Upload Phase C corpus terminal dispositions
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: primary-vocabulary-corpus-terminal-dispositions
           path: content/vocabulary-visuals/batches/__generated-corpus-terminal-dispositions.json
           if-no-files-found: error
 
       - name: Upload priority human-review queue
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: priority-vocabulary-sense-resolution-queue
           path: content/vocabulary-visuals/__generated-priority-sense-resolution-queue.json
           if-no-files-found: error
 
       - name: Upload residual corpus human-review queue
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: primary-vocabulary-corpus-sense-resolution-queue
           path: content/vocabulary-visuals/__generated-corpus-sense-resolution-queue.json
