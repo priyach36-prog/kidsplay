@@ -1,0 +1,62 @@
+[
+  {
+    "id": "math.number.add-within-20",
+    "statement": "Add two whole-number quantities with total at most 20.",
+    "subject": "Mathematics",
+    "topic": "Addition",
+    "gradeBands": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "math.number.subtract-within-20",
+    "statement": "Find the remaining quantity after removing objects from a whole-number collection within 20.",
+    "subject": "Mathematics",
+    "topic": "Subtraction",
+    "gradeBands": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "math.number.place-value-tens",
+    "statement": "Represent two-digit whole numbers using tens and ones.",
+    "subject": "Mathematics",
+    "topic": "Place value",
+    "gradeBands": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "math.number.equal-groups-total",
+    "statement": "Find the total in a specified number of equal groups.",
+    "subject": "Mathematics",
+    "topic": "Multiplication foundation",
+    "gradeBands": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "math.money.change",
+    "statement": "Subtract the stated price from the stated pretend rupee budget without making a financial decision.",
+    "subject": "Mathematics",
+    "topic": "Money",
+    "gradeBands": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": "math.measurement.length-sum",
+    "statement": "Add lengths in the same unit along connected straight segments.",
+    "subject": "Mathematics",
+    "topic": "Measurement",
+    "gradeBands": [
+      2,
+      3
+    ]
+  }
+]
