@@ -152,7 +152,7 @@
   }
 
   function startFirstPlay(mode: FirstPlaySurfaceMode, locale: FirstPlayLocale = 'en-IN'): void {
-    firstPlayLocale = mode === 'first_play' ? locale : 'en-IN';
+    if (import.meta.env.DEV) firstPlayLocale = mode === 'first_play' ? locale : 'en-IN';
     enterSessionBackBoundary(`play:${mode}`, clearActivePlaySurface);
     activePlaySurface = mode;
     startError = null;
@@ -496,7 +496,7 @@
 {#if activePlaySurface}
   {#await import('./ui/FirstPlayViewport.svelte') then module}
     {@const FirstPlayViewport = module.default}
-    <FirstPlayViewport mode={activePlaySurface} locale={firstPlayLocale} onExit={requestFirstPlayExit} />
+    <FirstPlayViewport mode={activePlaySurface} locale={import.meta.env.DEV ? firstPlayLocale : undefined} onExit={requestFirstPlayExit} />
   {/await}
 {:else if storiesOpen && Stories}
   <Stories onExit={requestStoriesExit} />

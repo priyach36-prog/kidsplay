@@ -22,4 +22,4 @@ The free pack registry and grade profiles are distinct from actual reviewed lear
 
 ## New learning candidates
 
-The fraction studio now includes a colour-picture allocation and four-friend picnic sharing draft, reusing existing equal-parts and collection-count engines and practice-only evidence. These are engineering candidates pending editorial and browser acceptance, not additional assessment coverage. See the parent and printable guides for additional creative and practical-life activities.
+Two independently authored draft activities (colour-picture allocation and four-friend picnic sharing) are in docs/learning-candidates/practice-studios.json. They use existing equal-parts and collection-count contracts and practice-only evidence, with a contract test. They are deliberately not registered in production because the existing strict bundle limits and editorial acceptance have not been satisfied. Admission requires reviewed content and an efficient measured runtime integration. See the parent and printable guides for additional creative and practical-life activities.

@@ -14,6 +14,8 @@ on:
       - 'src/ui/FirstPlayViewport.svelte'
       - 'e2e/hindi-first-play*.spec.ts'
       - 'playwright.hindi.config.ts'
+      - 'docs/learning-candidates/**'
+      - 'tests/open-learning-candidates.behavior.test.ts'
   workflow_dispatch:
 permissions:
   contents: read
