@@ -2,7 +2,7 @@
 const scope = self.registration.scope;
 const prefix = 'kidsplay-web:' + scope + ':';
 const cacheName = prefix + VERSION;
-const urls = FILES.map(file => new URL(file, scope).href);
+const urls = FILES.map(file => new URL(file.path, scope).href);
 const admitted = new Set(urls);
 const home = new URL('index.html', scope).href;
 self.addEventListener('install', event => {
@@ -11,8 +11,8 @@ self.addEventListener('install', event => {
     try {
       // Bound concurrent requests on modest connections; never activate a partial release.
       for (let i = 0; i < urls.length; i += 12) {
-        const batch = urls.slice(i, i + 12);
-        await cache.addAll(batch.map(url => new Request(url, { cache: 'reload', credentials: 'omit' })));
+        const batch = FILES.slice(i, i + 12);
+        await cache.addAll(batch.map(file => new Request(new URL(file.path, scope), { cache: 'reload', credentials: 'omit', integrity: file.integrity })));
       }
     } catch (error) {
       await caches.delete(cacheName);

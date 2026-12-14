@@ -3,7 +3,7 @@
 A public source repository is not evidence of a certified child-facing release. The existing source is public; the release gates in [#307](https://github.com/sahnishant/kidsplay/issues/307) remain authoritative.
 
 ## Browser candidate
-Run npm ci, npm run build:web, npx playwright install chromium, then npx playwright test e2e/public-demo.spec.ts. The Public demo candidate Actions workflow produces an exact-head dist artifact, synthetic gameplay screenshots and source inventory. It does not deploy or certify a release.
+Run npm ci, npm run build:web, npx playwright install chromium, then npx playwright test --config playwright.web.config.ts. The Public demo candidate Actions workflow produces an exact-head dist artifact, synthetic gameplay screenshots and source inventory. It does not deploy or certify a release.
 
 Serve dist/ using static HTTPS hosting; test the intended production base path (including /kidsplay/ if using GitHub Pages), asset responses, audio, refresh, network restrictions and accessibility. The Vite base is relative and bundled registry/audio URL handling is deployment-base aware; the candidate and Pages workflows now include a separate repository-subpath browser test; successful execution and live hosting verification are still required. The browser-only build now includes a versioned service worker and install manifest. The offline browser tests must pass at the exact release revision; storage eviction, unsupported browsers and real-device installation remain limitations. Packaged Android uses npm run build and is unchanged.
 
@@ -34,7 +34,7 @@ After #307 rights/privacy and exact-head release approval, create a Pages **Dire
 
 ### Browser installation and updates
 
-On a supported Android browser, open KidsPlay over HTTPS and use the browser's Install app / Add to Home screen command. On iOS use Safari's Share menu and Add to Home Screen where supported. The adult guide at `parents.html` shows when the browser has prepared the offline cache. The first online load downloads a bounded set of public static assets; only the current release's files are cached. A newer worker waits until all old app tabs close, rather than replacing assets mid-game. Reopen online to obtain a newer build. Clearing browser site data removes offline resources and local progress. Device storage eviction and browser speech availability can limit offline functionality. No promise of platform-level install prompt or audio availability is made without real-device testing. The website does not require Google Play payment.
+On a supported Android browser, open KidsPlay over HTTPS and use the browser's Install app / Add to Home screen command. On iOS use Safari's Share menu and Add to Home Screen where supported. The adult guide at `parents.html` shows when the browser has prepared the offline cache. The first online load downloads a bounded set of public static assets; only the current release's files are cached; each downloaded file is checked against its build-time SHA-256 digest before the worker can activate. A newer worker waits until all old app tabs close, rather than replacing assets mid-game. Reopen online to obtain a newer build. Clearing browser site data removes offline resources and local progress. Device storage eviction and browser speech availability can limit offline functionality. No promise of platform-level install prompt or audio availability is made without real-device testing. The website does not require Google Play payment.
 
 ### Search discovery
 

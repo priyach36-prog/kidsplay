@@ -67,15 +67,17 @@ async function walk(dir) {
 const files = (await walk(root)).map(path=>relative(root,path).replaceAll('\\','/')).filter(path=>path!=='_headers').sort();
 const hash = createHash('sha256');
 let bytes=0;
+const entries=[];
 for (const file of files) {
   const path=join(root,file);
   const data=await readFile(path);
   bytes+=(await stat(path)).size;
   hash.update(file+'\0').update(data).update('\0');
+  entries.push({path:file.split('/').map(encodeURIComponent).join('/'),integrity:'sha256-'+createHash('sha256').update(data).digest('base64')});
 }
 const worker=await readFile(join(source,'service-worker.js'),'utf8');
 hash.update(worker);
 if (bytes>12*1024*1024 || files.length>1500) throw new Error('Offline download exceeds 12 MiB / 1500 files; review the public payload before release.');
 const version=hash.digest('hex');
-await write('service-worker.js','const VERSION = '+JSON.stringify(version)+';\nconst FILES = '+JSON.stringify(files.map(file=>file.split('/').map(encodeURIComponent).join('/')))+';\n'+worker);
+await write('service-worker.js','const VERSION = '+JSON.stringify(version)+';\nconst FILES = '+JSON.stringify(entries)+';\n'+worker);
 console.log('Web distribution:',version,files.length+' static files',bytes+' bytes (uncompressed offline cache)');

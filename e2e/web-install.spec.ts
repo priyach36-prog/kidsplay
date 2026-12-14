@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 test('browser install manifest, offline reload and parent resources', async ({ page, context, request }, testInfo) => {
+  test.setTimeout(120_000);
   const base = testInfo.project.use.baseURL!;
   const manifestResponse = await request.get(new URL('manifest.webmanifest', base).href);
   expect(manifestResponse.ok()).toBe(true);
@@ -15,9 +16,16 @@ test('browser install manifest, offline reload and parent resources', async ({ p
   await expect(page.getByRole('status')).toContainText('Offline files ready',{timeout:90_000});
   await page.getByRole('link',{name:'Play KidsPlay'}).click();
   await expect(page.getByRole('heading',{name:'Forest Explorer Trail'})).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('kidsplay.synthetic-offline-test', 'retained'));
   await context.setOffline(true);
   try {
     await page.reload();
+    expect(await page.evaluate(() => localStorage.getItem('kidsplay.synthetic-offline-test'))).toBe('retained');
+    const range = await page.evaluate(async url => {
+      const response = await fetch(url, { headers: { Range: 'bytes=0-7' } });
+      return { status: response.status, bytes: (await response.arrayBuffer()).byteLength };
+    }, new URL('icon-192.png',base).href);
+    expect(range).toEqual({status:206,bytes:8});
     await expect(page.getByRole('heading',{name:'Forest Explorer Trail'})).toBeVisible();
     await page.getByLabel('Open child navigation').click();
     await page.getByRole('button',{name:'Open practice activities'}).click();
