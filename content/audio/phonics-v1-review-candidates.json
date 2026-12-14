@@ -4,32 +4,61 @@
   "status": "pending_human_audio_review",
   "generator": {
     "engine": "espeak",
-    "voice": "en-in",
+    "version": "1.48.15",
+    "voice": "en",
     "speed": 115,
     "pitch": 60,
-    "amplitude": 160,
+    "amplitude": 100,
+    "phonemeInput": "[[f]] or [[s]]",
     "encoder": "ffmpeg-libopus",
+    "encoderVersion": "7.1.5",
     "sampleRateHz": 24000,
-    "targetBitrate": "8k"
+    "targetBitrate": "8k",
+    "vbr": "on",
+    "paddingSeconds": 0.8
   },
   "entries": [
     {
       "id": "prereader.phoneme.f",
       "phonemeId": "phoneme.en.f",
       "bundledSrc": "/audio/kidsplay-v1/prereader/phoneme-f.ogg",
-      "durationMs": 1943,
-      "bytes": 1215,
-      "sha256": "09cef03ff0fc6e21d4d5512eea33facaef25024bb0c68503eda67e9be4c33ce2",
-      "reviewStatus": "candidate"
+      "durationMs": 807,
+      "bytes": 540,
+      "sha256": "1561fbe00e064634b70d61ac73757389e5f8806c2d7599a2e69829490401f16b",
+      "reviewStatus": "candidate",
+      "previousCandidate": {
+        "declaredSha256": "09cef03ff0fc6e21d4d5512eea33facaef25024bb0c68503eda67e9be4c33ce2",
+        "declaredBytes": 1215,
+        "declaredDurationMs": 1943,
+        "manifestCommit": "d59f9da553820c39fe5f6a550d58aa2664403e85",
+        "checkedIn": {
+          "bytes": 1191,
+          "sha256": "32863c25679738abd8c2ddfe8b408321112928435072dda119e3d26e832d4487"
+        },
+        "assetCommit": "3352d7695e8d34135491144190690470ae1002cf",
+        "disposition": "superseded malformed Ogg pages; no approval transferred"
+      }
     },
     {
       "id": "prereader.phoneme.s",
       "phonemeId": "phoneme.en.s",
       "bundledSrc": "/audio/kidsplay-v1/prereader/phoneme-s.ogg",
-      "durationMs": 1939,
-      "bytes": 1285,
-      "sha256": "f56d5c803c646fd71ca33d8e2b00f95f02e62f423057f6dd3efa1caa9c920170",
-      "reviewStatus": "candidate"
+      "durationMs": 807,
+      "bytes": 580,
+      "sha256": "f3657b5621b8b7fd9ef96ab7fcae1325f2011230c1fcb74852a51cc04ceb55b6",
+      "reviewStatus": "candidate",
+      "previousCandidate": {
+        "declaredSha256": "f56d5c803c646fd71ca33d8e2b00f95f02e62f423057f6dd3efa1caa9c920170",
+        "declaredBytes": 1285,
+        "declaredDurationMs": 1939,
+        "manifestCommit": "d59f9da553820c39fe5f6a550d58aa2664403e85",
+        "checkedIn": {
+          "bytes": 1291,
+          "sha256": "a65dcc4836530ddf8521a7c39ec27af8eecae369ee6377e89155c965218cc5e4"
+        },
+        "assetCommit": "3352d7695e8d34135491144190690470ae1002cf",
+        "disposition": "superseded malformed Ogg pages; no approval transferred"
+      }
     }
   ],
   "humanReviewRequiredBeforeMerge": true,
@@ -39,5 +68,16 @@
     "no added misleading vowel/schwa",
     "comfortable volume and pacing for preschool child",
     "packaged Android playback is offline and clear"
-  ]
+  ],
+  "previousGenerator": {
+    "engine": "espeak",
+    "voice": "en-in",
+    "speed": 115,
+    "pitch": 60,
+    "amplitude": 160,
+    "encoder": "ffmpeg-libopus",
+    "sampleRateHz": 24000,
+    "targetBitrate": "8k"
+  },
+  "generatorEvidence": "New isolated phoneme candidates generated using documented synthetic input. FFmpeg decoding completed; pronunciation and rights acceptance pending. Default en voice not verified en-IN."
 }
