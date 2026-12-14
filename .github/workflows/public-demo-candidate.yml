@@ -1,0 +1,52 @@
+name: Public demo candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-demo-candidate.yml'
+      - 'src/runtime/publicAssetUrl.ts'
+      - 'src/runtime/childAudio.ts'
+      - 'src/presentation/assetRegistry.ts'
+      - 'e2e/public-demo.spec.ts'
+      - 'scripts/release-inventory.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build web candidate
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify representative child journey
+        run: npx playwright test e2e/public-demo.spec.ts --retries=0
+      - name: Generate release inventory
+        run: node scripts/release-inventory.mjs > release-inventory.json
+      - name: Upload verified candidate (not a public deployment)
+        uses: actions/upload-artifact@v7
+        with:
+          name: kidsplay-web-candidate
+          path: dist/
+          if-no-files-found: error
+      - name: Upload synthetic screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: kidsplay-demo-screenshots
+          path: node_modules/.cache/kidsplay-playwright/results/**/{home,first-play}.png
+          if-no-files-found: error
+      - name: Upload inventory
+        uses: actions/upload-artifact@v7
+        with:
+          name: kidsplay-release-inventory
+          path: release-inventory.json

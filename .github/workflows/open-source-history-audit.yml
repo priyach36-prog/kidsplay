@@ -1,0 +1,34 @@
+name: Open-source history audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Historical filename triage
+        run: node scripts/history-risk-inventory.mjs
+      - name: Scan reachable Git history for secrets (no finding details in public logs)
+        shell: bash
+        run: |
+          set -eu
+          report="$(mktemp)"
+          trap 'rm -f "$report"' EXIT
+          set +e
+          docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --log-opts="--all" --redact=100 --no-banner >"$report" 2>&1
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "Scanner flagged findings or failed (exit $code). Review privately; no raw report is published."
+            exit "$code"
+          fi
+          echo "Gitleaks reported no findings across the fetched reachable history. Manual privacy/rights review is still required."

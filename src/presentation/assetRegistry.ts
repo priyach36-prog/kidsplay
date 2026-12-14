@@ -1,3 +1,4 @@
+import { publicAssetUrl } from '../runtime/publicAssetUrl';
 import assetManifest from '../../content/assets/registry.json';
 
 export interface BundledAssetDefinition {
@@ -41,7 +42,7 @@ function toPublicUrl(localPath: string): string | null {
     return null;
   }
   const relativePath = localPath.slice('public/'.length);
-  return relativePath ? `/${relativePath}` : null;
+  return relativePath ? publicAssetUrl(`/${relativePath}`, import.meta.env.PROD ? import.meta.env.BASE_URL : '/') : null;
 }
 
 export function resolveAssetRefForVisualRef(visualRef: string): string | undefined {

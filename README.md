@@ -22,6 +22,14 @@ Our mission is to make foundational learning freely accessible and enjoyable, in
 
 These are implemented surfaces, mechanics or pilots, not a claim that every activity has been human-reviewed or shipped. Some experiences and curriculum mappings remain under development or editorial review. See [the live tracker](https://github.com/sahnishant/kidsplay/issues/1), [gameplay programme](https://github.com/sahnishant/kidsplay/issues/210) and [Android acceptance](https://github.com/sahnishant/kidsplay/issues/33). KidsPlay is independent of curriculum publishers and examination bodies.
 
+## Explore, teach and contribute
+
+[Learning catalogue](docs/LEARNING_CATALOGUE.md) · [Create your first game](docs/GAME_TUTORIAL.md) · [Parents and teachers](docs/PARENTS_AND_TEACHERS.md) · [Printable activities](docs/PRINTABLE_ACTIVITIES.md) · [Language contributions](docs/LANGUAGE_CONTRIBUTIONS.md)
+
+[Browser and Android release instructions](docs/PUBLIC_RELEASE.md) · [Release audit](docs/RELEASE_AUDIT.md)
+
+A public playable release is not yet verified. The candidate workflow is designed to produce a web build and genuine synthetic gameplay screenshots; no mock screenshots are presented as the application. Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance.
+
 ## Get started
 
 Requirements: Git, Node.js 22 (as used in CI), npm.

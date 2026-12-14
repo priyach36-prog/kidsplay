@@ -1,0 +1,20 @@
+# Languages: Hindi and regional language contribution
+
+English remains the current baseline. This document begins the translation work; it does not enable a Hindi runtime or claim reviewed translations.
+
+## Starter candidate glossary (adult review only)
+| Meaning | English | Hindi | Bengali |
+| --- | --- | --- | --- |
+| begin play | Play | खेलें | খেলুন |
+| listen | Listen | सुनें | শুনুন |
+| try again | Try again | फिर से कोशिश करें | আবার চেষ্টা করো |
+| next | Next | आगे | পরেরটি |
+| stop | Stop | रुकें | থামুন |
+| dog | Dog | कुत्ता | কুকুর |
+| water | Water | पानी | জল |
+| land | Land | ज़मीन | স্থল |
+
+These independently drafted strings require native-speaking educator review for consistency, register, age and context. Bengali is a suggested second pilot, not a commitment to priority over other languages.
+
+## Integration rules
+Use stable concept and answer IDs independent of text. Keep language/locale tags, pronunciation and grapheme/phoneme authority explicit. Do not translate phonics or word puzzles mechanically across scripts: review segmentation, script shaping, input, answer semantics and local speech availability. A missing translation must not masquerade as accepted local-language learning. Avoid a duplicate evaluator/progress store. Start with one existing First Play flow, prove matching/labels/audio and reduced-motion/touch behavior, then expand through existing content contracts. Record original authorship, review and licence.
