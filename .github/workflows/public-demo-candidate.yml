@@ -1,0 +1,106 @@
+name: Public demo candidate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-demo-candidate.yml'
+      - 'src/runtime/publicAssetUrl.ts'
+      - 'src/runtime/childAudio.ts'
+      - 'src/presentation/assetRegistry.ts'
+      - 'e2e/public-demo.spec.ts'
+      - 'e2e/helpers/childJourney.ts'
+      - 'playwright.config.ts'
+      - 'scripts/release-inventory.mjs'
+      - 'scripts/file-rights-inventory.mjs'
+      - 'src/experience/firstPlayHindi.ts'
+      - 'src/ui/FirstPlayViewport.svelte'
+      - 'e2e/hindi-first-play*.spec.ts'
+      - 'playwright.hindi.config.ts'
+      - 'docs/learning-candidates/**'
+      - 'tests/open-learning-candidates.behavior.test.ts'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          ROLLDOWN_VERSION="$(node -p "require('./node_modules/rolldown/package.json').version")"
+          LIGHTNINGCSS_VERSION="$(node -p "require('./node_modules/lightningcss/package.json').version")"
+          NATIVE_DIR="$(mktemp -d)"
+          npm install --prefix "$NATIVE_DIR" --no-save --package-lock=false --no-audit --no-fund \
+            "@rolldown/binding-linux-x64-gnu@$ROLLDOWN_VERSION" \
+            "lightningcss-linux-x64-gnu@$LIGHTNINGCSS_VERSION"
+          mkdir -p node_modules/@rolldown
+          rm -rf node_modules/@rolldown/binding-linux-x64-gnu node_modules/lightningcss-linux-x64-gnu
+          cp -R "$NATIVE_DIR/node_modules/@rolldown/binding-linux-x64-gnu" node_modules/@rolldown/
+          cp -R "$NATIVE_DIR/node_modules/lightningcss-linux-x64-gnu" node_modules/
+          rm -rf "$NATIVE_DIR"
+
+      - name: Install Chromium
+        shell: bash
+        run: |
+          # GitHub's Ubuntu image also carries the Google Chrome apt source. Playwright
+          # does not need it, and an out-of-sync Chrome mirror must not block Chromium.
+          for source in /etc/apt/sources.list.d/*; do
+            if sudo grep -q 'dl.google.com/linux/chrome' "$source" 2>/dev/null; then
+              sudo rm -f "$source"
+            fi
+          done
+          sudo rm -rf /var/lib/apt/lists/*
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Chromium dependency install failed on attempt $attempt; refreshing apt metadata before retry."
+            sudo rm -rf /var/lib/apt/lists/*
+            sleep 10
+          done
+
+      - name: Build web candidate
+        run: npm run build
+      - name: Verify representative child journey
+        run: npx playwright test e2e/public-demo.spec.ts e2e/hindi-first-play.spec.ts --retries=0
+      - name: Verify static hosting under repository subpath
+        run: KIDSPLAY_DEMO_SUBPATH=1 npx playwright test e2e/public-demo.spec.ts --retries=0 --output=node_modules/.cache/kidsplay-playwright/subpath-results
+      - name: Verify Hindi production boundary and supervised development pilot
+        run: |
+          npx playwright test --config playwright.hindi.config.ts --retries=0
+      - name: Generate release inventory
+        run: |
+          node scripts/release-inventory.mjs > release-inventory.json
+          node scripts/file-rights-inventory.mjs > file-rights-inventory.json
+      - name: Upload verified candidate (not a public deployment)
+        uses: actions/upload-artifact@v7
+        with:
+          name: kidsplay-web-candidate
+          path: dist/
+          if-no-files-found: error
+      - name: Upload synthetic screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: kidsplay-demo-screenshots
+          path: |
+            node_modules/.cache/kidsplay-playwright/results/**/home.png
+            node_modules/.cache/kidsplay-playwright/results/**/first-play.png
+          if-no-files-found: error
+      - name: Upload inventory
+        uses: actions/upload-artifact@v7
+        with:
+          name: kidsplay-release-inventory
+          path: |
+            release-inventory.json
+            file-rights-inventory.json

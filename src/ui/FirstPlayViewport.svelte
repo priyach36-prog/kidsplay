@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { projectHindiFirstPlay, type FirstPlayLocale } from '../experience/firstPlayHindi';
   import { onDestroy } from 'svelte';
   import type { PresentableItem, SingleChoiceQuestion } from '../contracts/question';
   import DragToTarget from '../engines/DragToTarget.svelte';
@@ -32,8 +33,9 @@
     stopChildAudio
   } from '../runtime/childAudio';
 
-  let { mode, onExit }: { mode: FirstPlaySurfaceMode; onExit?: () => void } = $props();
-  let activities = $derived(mode === 'first_play' ? FIRST_PLAY_ACTIVITIES : VISUAL_REASONING_ACTIVITIES);
+  let { mode, locale = 'en-IN', onExit }: { mode: FirstPlaySurfaceMode; locale?: FirstPlayLocale; onExit?: () => void } = $props();
+  let hindi = $derived(import.meta.env.DEV && mode === 'first_play' && locale === 'hi-IN');
+  let activities = $derived(mode === 'first_play' ? ((import.meta.env.DEV && hindi) ? projectHindiFirstPlay() : FIRST_PLAY_ACTIVITIES) : VISUAL_REASONING_ACTIVITIES);
   let index = $state(0);
   let interactionEpoch = $state(0);
   let complete = $state(false);
@@ -59,12 +61,13 @@
   }
 
   function playPrompt(): void {
-    if (currentPrompt) playQuestionPrompt(currentPrompt, 'en-IN', soundEnabled);
+    if (currentPrompt) playQuestionPrompt(currentPrompt, (import.meta.env.DEV && hindi) ? 'hi-IN' : 'en-IN', soundEnabled);
   }
 
   function showReaction(event: Parameters<typeof resolveFirstPlayMicroReaction>[0]): void {
     reaction = resolveFirstPlayMicroReaction(event);
-    if (soundEnabled) playCharacterNarration(reaction.character, reaction.text, 'en-IN', true);
+    if (import.meta.env.DEV && hindi) reaction = { ...reaction, text: event === 'scaffold' ? 'फिर से कोशिश करो।' : event === 'change' ? 'देखो, बाल्टी भर गई!' : 'बहुत बढ़िया!' };
+    if (soundEnabled) playCharacterNarration(reaction.character, reaction.text, (import.meta.env.DEV && hindi) ? 'hi-IN' : 'en-IN', true);
   }
 
   function reset(): void {
@@ -108,7 +111,8 @@
     if (complete) return;
     feedback = 'discovery';
     reaction = resolveFirstPlayMicroReaction(activity.reactionEvent);
-    if (soundEnabled) playVocabularyAudio(activity.spokenLabel, 'en-IN', true);
+    if (import.meta.env.DEV && hindi) reaction = { ...reaction, text: 'देखो!' };
+    if (soundEnabled) playVocabularyAudio(activity.spokenLabel, (import.meta.env.DEV && hindi) ? 'hi-IN' : 'en-IN', true);
     complete = true;
   }
 
@@ -157,16 +161,18 @@
 <main
   class="first-play-viewport"
   style="height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;overflow:hidden"
+  lang={import.meta.env.DEV ? (hindi ? 'hi' : 'en') : undefined}
+  data-first-play-locale={import.meta.env.DEV ? (hindi ? 'hi-IN' : 'en-IN') : undefined}
   data-first-play-mode={mode}
   data-activity-id={current?.id}
   data-feedback={feedback}
   aria-label={mode === 'first_play' ? 'First Play sampler' : 'Picture play sampler'}
 >
   <header style="min-height:44px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px;padding:2px 4px;border:1px solid #24303a12;border-radius:14px;background:#fffffff0">
-    <button style="width:40px;height:40px;padding:0;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:950;cursor:pointer" type="button" aria-label="Back" onclick={() => onExit?.()}>←</button>
+    <button style="width:40px;height:40px;padding:0;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:950;cursor:pointer" type="button" aria-label={(import.meta.env.DEV && hindi) ? 'वापस' : 'Back'} onclick={() => onExit?.()}>←</button>
     <strong style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:.84rem;line-height:1.1" title={currentPrompt}>{currentPrompt}</strong>
     <span style="padding:4px 6px;border-radius:999px;background:#fff;color:var(--muted);font-size:.65rem;font-weight:850" aria-label={`${index + 1} of ${activities.length}`}>{index + 1}/{activities.length}</span>
-    <button style="width:40px;height:40px;padding:0;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:950;cursor:pointer" type="button" aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'} aria-pressed={soundEnabled} onclick={toggleSound}><span aria-hidden="true">{soundEnabled ? '🔊' : '🔇'}</span></button>
+    <button style="width:40px;height:40px;padding:0;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:950;cursor:pointer" type="button" aria-label={(import.meta.env.DEV && hindi) ? (soundEnabled ? 'आवाज़ बंद करें' : 'आवाज़ चालू करें') : (soundEnabled ? 'Turn sound off' : 'Turn sound on')} aria-pressed={soundEnabled} onclick={toggleSound}><span aria-hidden="true">{soundEnabled ? '🔊' : '🔇'}</span></button>
   </header>
 
   <section style="min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:4px;overflow:hidden">
@@ -174,14 +180,14 @@
       <span data-first-play-grapheme={current.grapheme} aria-label={`Letter ${current.grapheme}`} style="justify-self:center;padding:0 9px;font-size:3rem;font-weight:950;line-height:.86">{current.grapheme}</span>
     {/if}
 
-    {#if !soundEnabled && current}
-      <div class="silent-clue" style="min-height:42px;display:flex;align-items:center;justify-content:center" aria-label="Visual clue">
+    {#if (!soundEnabled || (import.meta.env.DEV && hindi)) && current}
+      <div class="silent-clue" style="min-height:42px;display:flex;align-items:center;justify-content:center" aria-label={(import.meta.env.DEV && hindi) ? 'चित्र संकेत' : 'Visual clue'}>
         {#if mode === 'visual_reasoning' && current.kind === 'odd_one_out'}
           <span aria-hidden="true">● ● ● ◇</span>
         {:else if current.kind === 'semantic_contrast'}
           <ContainerStateVisual state="full" compact label="Full bucket clue" />
         {:else if current.kind === 'cause_effect'}
-          <ContainerStateVisual state="empty" compact label="Empty bucket clue" />
+          <ContainerStateVisual state="empty" compact label={(import.meta.env.DEV && hindi) ? 'खाली बाल्टी' : 'Empty bucket clue'} />
         {:else if targetItem()}
           {@const clue = resolveItemVisualPresentation(targetItem() as PresentableItem)}
           <SemanticVisualPresenter presentation={clue} style="display:flex;justify-content:center" itemStyle="width:52px;height:46px" />
@@ -208,7 +214,7 @@
             {/each}
           </div>
         {:else if activity.kind === 'cause_effect'}
-          <button class="choice-button cause-effect-target" style="width:100%;min-height:230px;padding:8px" type="button" data-first-play-primary="true" aria-label={causeEffectFilled ? 'Full bucket' : 'Empty bucket'} disabled={complete} onclick={() => { if (!complete) { causeEffectFilled = true; finish('change'); } }}><ContainerStateVisual state={causeEffectFilled ? activity.afterState : activity.beforeState} /></button>
+          <button class="choice-button cause-effect-target" style="width:100%;min-height:230px;padding:8px" type="button" data-first-play-primary="true" aria-label={(import.meta.env.DEV && hindi) ? (causeEffectFilled ? 'भरी बाल्टी' : 'खाली बाल्टी') : (causeEffectFilled ? 'Full bucket' : 'Empty bucket')} disabled={complete} onclick={() => { if (!complete) { causeEffectFilled = true; finish('change'); } }}><ContainerStateVisual state={causeEffectFilled ? activity.afterState : activity.beforeState} /></button>
         {/if}
       {:else if current && mode === 'visual_reasoning'}
         {@const activity = current as VisualReasoningActivity}
@@ -226,7 +232,7 @@
     {/if}
 
     {#if complete}
-      <button style="width:44px;height:40px;border:0;border-radius:13px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:950;cursor:pointer" type="button" aria-label={index + 1 >= activities.length ? 'Play sampler again' : 'Next activity'} onclick={next}>
+      <button style="width:44px;height:40px;border:0;border-radius:13px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:950;cursor:pointer" type="button" aria-label={(import.meta.env.DEV && hindi) ? (index + 1 >= activities.length ? 'फिर खेलें' : 'आगे') : (index + 1 >= activities.length ? 'Play sampler again' : 'Next activity')} onclick={next}>
         <span aria-hidden="true">{index + 1 >= activities.length ? '↻' : '➜'}</span>
       </button>
     {/if}

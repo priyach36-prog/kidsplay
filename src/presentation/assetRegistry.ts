@@ -1,3 +1,4 @@
+import { publicAssetUrl } from '../runtime/publicAssetUrl';
 import assetManifest from '../../content/assets/registry.json';
 
 export interface BundledAssetDefinition {
@@ -17,10 +18,8 @@ export interface ResolvedBundledAsset extends BundledAssetDefinition {
   url: string;
 }
 
-const definitions = (assetManifest.assets as BundledAssetDefinition[]).map((definition) => ({
-  ...definition,
-  visualRefs: [...definition.visualRefs]
-}));
+// Registry stays private; public readers already receive defensive copies.
+const definitions = assetManifest.assets as BundledAssetDefinition[];
 const assetById = new Map(definitions.map((definition) => [definition.id, definition]));
 const assetRefByVisualRef = new Map<string, string>();
 const bundledPathPrefix = assetManifest.policy.bundledPathPrefix;
@@ -40,8 +39,7 @@ function toPublicUrl(localPath: string): string | null {
   ) {
     return null;
   }
-  const relativePath = localPath.slice('public/'.length);
-  return relativePath ? `/${relativePath}` : null;
+  return publicAssetUrl(localPath.slice('public'.length));
 }
 
 export function resolveAssetRefForVisualRef(visualRef: string): string | undefined {

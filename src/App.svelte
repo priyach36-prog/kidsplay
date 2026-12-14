@@ -9,6 +9,7 @@
   } from './content';
   import type { Question } from './contracts/question';
   import type { SessionAttempt } from './contracts/runtime';
+  import type { FirstPlayLocale } from './experience/firstPlayHindi';
   import type { FirstPlaySurfaceMode } from './experience/firstPlayProduction';
   import { registerAdaptiveContinueHandler } from './runtime/adaptiveContinue';
   import { loadAdaptiveInterestSignals, recordAdaptiveTopicInterest } from './runtime/adaptiveInterest';
@@ -82,6 +83,7 @@
   let storyProgress = $state(loadStoryProgress());
   let adaptiveInterestSignals = $state(loadAdaptiveInterestSignals());
   let activePlaySurface = $state<FirstPlaySurfaceMode | null>(null);
+  let firstPlayLocale = $state<FirstPlayLocale | undefined>(import.meta.env.DEV ? 'en-IN' : undefined);
   let activeSession = $state<SessionLaunch | null>(null);
   let activeEntryId = $state<string | null>(null);
   let activeStoryMission = $state<StoryMission | null>(null);
@@ -149,7 +151,8 @@
     releaseSessionBack = enterAppSessionLayer(layerId, onBack);
   }
 
-  function startFirstPlay(mode: FirstPlaySurfaceMode): void {
+  function startFirstPlay(mode: FirstPlaySurfaceMode, locale: FirstPlayLocale = 'en-IN'): void {
+    if (import.meta.env.DEV) firstPlayLocale = mode === 'first_play' ? locale : 'en-IN';
     enterSessionBackBoundary(`play:${mode}`, clearActivePlaySurface);
     activePlaySurface = mode;
     startError = null;
@@ -493,7 +496,7 @@
 {#if activePlaySurface}
   {#await import('./ui/FirstPlayViewport.svelte') then module}
     {@const FirstPlayViewport = module.default}
-    <FirstPlayViewport mode={activePlaySurface} onExit={requestFirstPlayExit} />
+    <FirstPlayViewport mode={activePlaySurface} locale={import.meta.env.DEV ? firstPlayLocale : undefined} onExit={requestFirstPlayExit} />
   {/await}
 {:else if storiesOpen && Stories}
   <Stories onExit={requestStoriesExit} />

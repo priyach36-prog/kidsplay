@@ -22,8 +22,8 @@ type IndexedLabel = {
   label: string;
 };
 
-export async function openCleanApp(page: Page): Promise<void> {
-  await page.goto('/');
+export async function openCleanApp(page: Page, path = '/'): Promise<void> {
+  await page.goto(path);
   await page.evaluate(() => window.localStorage.clear());
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Forest Explorer Trail' })).toBeVisible();

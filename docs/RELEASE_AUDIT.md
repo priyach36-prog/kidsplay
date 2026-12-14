@@ -1,0 +1,33 @@
+# Open-source release audit — initial source review
+
+Baseline: main 55cfd821b2182296d1ec98e3e1af9c6c54ef22a5; follow-up work tracked by #307. This is a source inspection, not certification.
+
+## Rights
+| Area | Evidence | Disposition |
+| --- | --- | --- |
+| Original software | Root MIT and LICENSE_SCOPE.md | Confirm contributor ownership; do not apply to unrelated data |
+| Fluent artwork | Registry, pinned source blob hashes, retained MIT notice | Run existing validate-assets.mjs; preserve licence in distributions |
+| Lexicon | content/lexicon/sources.json, open/README.md | OEWN CC BY 4.0; WortUniversum CC BY-SA 4.0; preserve attribution and derivative boundaries |
+| Curriculum | NCERT source manifest and independent-expression policy | Source rights explicitly reserved; source PDF excluded by manifest; verify actual history and derived expression |
+| Assessment references | SOF evidence status and alignment registry | No endorsement or right to reproduce official exam material |
+| Stories, SVGs, generated art/audio | Manifests and review records | Establish ownership, permitted generation/source terms and exact file licences; human content acceptance is not rights clearance |
+| Evidence and dependency distribution | qa/, lockfile | Check no identifying data, notices and third-party licences |
+
+Use node scripts/release-inventory.mjs to regenerate counts from tracked source, not as a substitute for rights review. Run node scripts/validate-assets.mjs and existing content/lexicon validators; retain attribution and legal review. Do not designate uncleared original learning assets as CC BY solely because the software is MIT.
+
+## Privacy and security
+Source inspection found localStorage for child name/avatar, progress and audio preferences; generated runtime JSON uses fetch for emitted local assets. Android speech explicitly excludes network-required voices; browser speech chooses local voices. These are encouraging controls, not evidence of every network path, OS behavior or hosting policy. Browser storage is not encrypted by the application. A nickname is preferable; no need to provide a child's real name.
+
+The candidate Playwright test blocks and records cross-origin HTTP requests during one synthetic child journey and captures real screenshots. It also verifies the browser can clear origin storage; it does not establish an in-app complete reset, all routes, OS network isolation, or legal compliance. Inspect native permissions, local data reset and outbound links in actual builds before release. Use a dedicated browser profile/origin and clear site data when needed; for Android, clear app storage through device settings (destructive).
+
+The existing checkout workflows inspected previously do not reference explicit secrets; some manual/push editorial jobs have contents: write. Review default permissions, action pinning and write-enabled branch restrictions with repository settings access. The manual history audit scans fetched reachable refs with redacted Gitleaks and separate filename triage. No history scan results yet; never put raw findings, credential values or child identifiers in public issues. Investigate suspected leaks privately, rotate affected credentials and handle history remediation separately.
+
+## Recorded history and browser evidence (2026-12-14)
+
+At revision 9c423289cad2668cc9cc68415e0766e3992294e7, [history audit](https://github.com/sahnishant/kidsplay/actions/runs/49329620481) completed successfully. Its log records 7 fetched refs, 1,212 unique historical paths and no matches to the three filename-triage rules; Gitleaks reported no secret findings. This is a scan of fetched reachable history, not private-data detection in every file, unreachable objects, external forks or rights clearance. [Browser candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298) passed; artifacts are bound to that revision. New changes require their own tests.
+
+Generate a file-by-file review queue with `node scripts/file-rights-inventory.mjs > file-rights-inventory.json`. It distinguishes exact registered assets from source-derived and unresolved paths; it deliberately does not mark unverified content as cleared. Do not commit reviewer evidence containing personal information.
+
+## Maintainer release authorization
+
+Maintainer authorized proceeding on 2026-12-14. This authorizes release preparation and the explicit first-party content designation in LICENSE_SCOPE.md, not third-party rights, a fabricated human review or bypassing physical evidence. The file inventory still flags unresolved paths. A scoped privacy notice and protected signing candidate workflow have been added. The exact previous head 184ae4b passed graph and history checks, but production builds failed core gzip by a rounded sub-0.05 KiB. Subsequent source optimization is under qualification; existing budget thresholds remain unchanged.

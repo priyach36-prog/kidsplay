@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import type { CatalogEntry, GoalReadinessSummary } from '../content';
+  import type { FirstPlayLocale } from '../experience/firstPlayHindi';
   import type { FirstPlaySurfaceMode } from '../experience/firstPlayProduction';
   import { projectForestDiscoveries } from '../forest/forestDiscoveries';
   import { mergeForestWorldDepthState } from '../forest/forestWorldProjection';
@@ -40,7 +41,7 @@
     onResumeMock: () => void;
     onOpenLearnAbout: () => void;
     onOpenStories: () => void;
-    onStartFirstPlay?: (mode: FirstPlaySurfaceMode) => void;
+    onStartFirstPlay?: (mode: FirstPlaySurfaceMode, locale?: FirstPlayLocale) => void;
   } = $props();
 
   const avatars: Array<{ id: AvatarId; label: string }> = [
@@ -269,6 +270,9 @@
               <button class="first-play-launch" type="button" aria-label="Start picture play puzzles" onclick={() => onStartFirstPlay?.('visual_reasoning')}>
                 <span aria-hidden="true">🧩</span><strong>Picture Play</strong>
               </button>
+              {#if import.meta.env.DEV}
+                <button class="first-play-launch" type="button" aria-label="Start Hindi First Play pilot" lang="hi" onclick={() => onStartFirstPlay?.('first_play', 'hi-IN')}><span aria-hidden="true">🐾</span><strong>हिंदी में खेलें</strong><small> · Pilot</small></button>
+              {/if}
             </section>
           {/if}
 
