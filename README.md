@@ -95,3 +95,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md), [learning contribution guide](doc
 Original KidsPlay software within the [licence scope](LICENSE_SCOPE.md) is MIT-licensed. Educational datasets, third-party artwork, audio and referenced curriculum material have separate rights or are pending clearance; public visibility does not confer permission to reuse every file. See [source policy](docs/ASSET_SOURCES.md) and [licence scope](LICENSE_SCOPE.md).
 
 Our product principles are local-first progress, age-appropriate design, no behavioural advertising, no child-facing public messaging and no manipulative reward loops. These are design commitments, not a certification of legal compliance or an assertion that every build has undergone a privacy audit. Read [child safety](docs/CHILD_SAFETY.md) and [security reporting](SECURITY.md).
+
+## Live preview
+
+[Play KidsPlay online](https://sahnishant.github.io/kidsplay/).

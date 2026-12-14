@@ -29,3 +29,26 @@ describe('Hindi First Play presentation pilot', () => {
     expect(result.knowledgeEvidence).toEqual([]);
   });
 });
+
+import { projectRegionalFirstPlay } from '../src/experience/firstPlayHindi';
+describe('Bengali First Play presentation pilot', () => {
+  it('preserves original source identity, visual refs, correct answers and non-mastery policy for all seven activities', () => {
+    const activities = projectRegionalFirstPlay('bn-IN');
+    expect(activities.map(a=>a.id)).toEqual(HINDI_FIRST_PLAY_ACTIVITIES.map(a=>a.id));
+    for (const activity of activities) {
+      const original = FIRST_PLAY_ACTIVITIES.find(a=>a.id===activity.id);
+      expect(original?.kind).toBe(activity.kind);
+      if ('question' in activity && original && 'question' in original) {
+        expect(activity.question.solution).toEqual(original.question.solution);
+        expect(activity.question.conceptIds).toEqual(original.question.conceptIds);
+        expect(activity.question.language).toBe('bn-IN');
+        expect(activity.question.authoring.status).toBe('draft');
+        expect(activity.question.prompt.text).toMatch(/[\u0980-\u09ff]/);
+      }
+    }
+    const dog = activities.find(a=>a.id==='first-play.listen.dog');
+    if (!dog || dog.kind!=='listen_find') throw new Error('Missing Bengali activity');
+    const result=evaluateFirstPlayQuestion(dog,{selectedOptionIds:['dog']}).result;
+    expect(result.correct).toBe(true);expect(result.masteryEvidence).toEqual([]);expect(result.knowledgeEvidence).toEqual([]);
+  });
+});
