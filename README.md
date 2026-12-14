@@ -1,69 +1,80 @@
-# Kidsplay
+# KidsPlay — Learn through play
 
-A lightweight, reusable learning game for children. Android is the shipping target; routine development is browser/Node first with Svelte + Capacitor.
+**A community-built learning playground for children. Play, explore, discover and learn.**
 
-## Start
+KidsPlay makes learning an adventure through interactive worlds, stories, puzzles, hands-on games and guided discovery. It is designed for children, families, teachers and schools, with an offline-first, lightweight runtime and reusable educational building blocks.
 
-```powershell
+Our mission is to make foundational learning freely accessible and enjoyable, including on modest devices and without a constant internet connection. Optional structured goal programmes, diagnostics and mock assessments may be offered separately; the open software and foundational learning mission are not dependent on purchasing them.
+
+[Run locally](#get-started) · [Learning experiences](#learning-experiences) · [Contribute](CONTRIBUTING.md) · [Project roadmap](docs/OPEN_LEARNING_ROADMAP.md) · [Safety](docs/CHILD_SAFETY.md) · [Licence](LICENSE_SCOPE.md)
+
+## Learning experiences
+
+| Explore | Examples in the repository |
+| --- | --- |
+| First Play | Touch, listen, find, sort and match; pre-reader visual choices |
+| Adventure | Forest Explorer, guided missions, assembly and discovery |
+| Play | Counting, fractions, mazes, memory pairs, crosswords, word searches, tracing and sequencing |
+| Learn About | Topic exploration through Earth, Lion and Fire Station |
+| Stories | Narrated stories, reading/listening and resume |
+| Literacy | Vocabulary, phonics, word building and sound-first progression |
+| Curriculum companions | Independently authored learning graph and My Bicycle pilot; alignment and assessment tooling |
+
+These are implemented surfaces, mechanics or pilots, not a claim that every activity has been human-reviewed or shipped. Some experiences and curriculum mappings remain under development or editorial review. See [the live tracker](https://github.com/sahnishant/kidsplay/issues/1), [gameplay programme](https://github.com/sahnishant/kidsplay/issues/210) and [Android acceptance](https://github.com/sahnishant/kidsplay/issues/33). KidsPlay is independent of curriculum publishers and examination bodies.
+
+## Get started
+
+Requirements: Git, Node.js 22 (as used in CI), npm.
+
+```sh
+git clone https://github.com/sahnishant/kidsplay.git
+cd kidsplay
 npm ci
 npm run dev
 ```
 
-## Validate
+Open the local URL printed by Vite. No paid API key is required for the core local development journey.
 
-```powershell
-npm run check
+```sh
+npm run check      # content validation, typecheck, build, bundle budget, behavior tests
+npm run build      # production web build
+npm run preview    # preview production build
+npx playwright install chromium
+npm run test:e2e   # browser journeys
 ```
 
-`npm run check` compiles and validates content, engines, scenes, story, profiles/alignment, assessment blueprints, traceability, product rules, semantic visuals and admitted third-party assets; runs Svelte/type checks, production build, bundle-budget validation and behavior tests.
+Android is the primary packaged target using Capacitor. Follow [Android setup](docs/ANDROID.md) and [device acceptance](docs/ANDROID_BETA_ACCEPTANCE.md). Browser testing is not a substitute for physical device or child acceptance.
 
-Browser child journeys are covered separately by Playwright in the Browser Smoke workflow. Android CI builds a debug APK through Capacitor + Gradle and exercises packaged/offline behavior.
-
-## Architecture
+## How learning works
 
 ```text
-canonical knowledge
--> profile/planner
--> formatter/question bank
--> reusable interaction engine
--> evaluator
--> persisted local progress
+Canonical knowledge → profile/planner → formatter/question bank
+                    → reusable interaction engine → evaluator → local progress
 ```
 
-Story and presentation sit above that pipeline and do not own answer truth:
+Story, audio and semantic visuals sit above this pipeline; they do not own answer truth. Exploration and listening are valuable in their own right and are not treated as mastery evidence. The same concept can be encountered through many interactions rather than copied into separate fact banks.
 
-```text
-story mission / semantic visual
--> existing reusable questions / visual registry
--> engine + evaluator / OSS-or-Kidsplay artwork
-```
+- **content/** — canonical knowledge, learnables, questions, profiles, source metadata, scenes and experience definitions
+- **src/** — Svelte UI, game engines, plain TypeScript evaluation and learning runtime
+- **scripts/** — compilation, validation, reporting and authoring
+- **public/** — bundled artwork and audio; see separate rights notices
+- **native/** — Android integration
+- **tests/** and **e2e/** — behavior and browser tests
 
-Do not add another question/evaluation architecture, progress store, story graph, audio runtime, heavy game framework or broad runtime dependency without a demonstrated failing use case and explicit orchestration decision.
+Read [architecture](docs/ARCHITECTURE.md), [asset provenance](docs/ASSET_SOURCES.md) and [learning graph](docs/CANONICAL_LEARNING_GRAPH_V2.md). Prefer reusable interactions over bespoke engines and avoid a second progress store, question bank, story graph or audio system.
 
-## Current project state
+## Help build KidsPlay
 
-Use these durable sources rather than old chat context or intermediate checkpoints:
+Teachers and parents can suggest learning objectives, independently authored activities, translations, accessibility improvements and feedback on age-appropriate play. Developers can improve interaction engines, offline operation, performance, navigation and tooling. Artists can contribute original or explicitly licensed artwork and audio.
 
-- GitHub issue **#1** — canonical live execution/orchestration tracker;
-- GitHub issue **#174** — child game-feel/product laws;
-- GitHub issue **#210** — operational **132-pass gameplay execution programme**;
-- `docs/GAMEPLAY_ROADMAP.md` — repo-local gameplay sequence, ownership matrix and branch rules;
-- `docs/WORK_TARGETS.md` — repo-local current integrated checkpoint and remaining programme;
-- `docs/SOF_EVIDENCE_STATUS.md` — exact official-evidence checkpoint;
-- GitHub issue **#33** — real-device Android beta acceptance.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), [learning contribution guide](docs/LEARNING_CONTRIBUTIONS.md) and [open learning roadmap](docs/OPEN_LEARNING_ROADMAP.md). See [open issues](https://github.com/sahnishant/kidsplay/issues) for work already planned. Please do not post identifiable child data or copyrighted textbook material.
 
-### Freshness law
+## Project governance and status
 
-GitHub is the control plane. Repo-local roadmap/status documents are mirrors for orientation, not independent authorities.
+[Issue #1](https://github.com/sahnishant/kidsplay/issues/1) governs active work; [#174](https://github.com/sahnishant/kidsplay/issues/174) defines play-first product principles; [#210](https://github.com/sahnishant/kidsplay/issues/210) is the operational programme. [Gameplay roadmap](docs/GAMEPLAY_ROADMAP.md) and [work targets](docs/WORK_TARGETS.md) are orientation mirrors, not independent authorities. Check current main and existing PRs before starting a change. Do not reopen merged work based on stale notes. Engineering, integration, human acceptance, audio acceptance and editorial authority remain separate states.
 
-Before creating or continuing a branch:
-1. fetch current `main`;
-2. inspect open PRs and surviving branches for overlapping ownership;
-3. read #1 and #174 plus the reconciled #210 pass body/latest execution checkpoint;
-4. if an older checkbox/status paragraph conflicts with a newer merged PR/checkpoint, reconcile it instead of reopening duplicate work.
+## Licence and child safety
 
-Canonical integrated development happens on `main`. Active implementation branches are temporary work surfaces controlled by #1; planning issues do not automatically authorize branches. Keep `engineering complete`, `integrated`, `HUMAN accepted`, `audio accepted` and `editorially authoritative` as separate states.
+Original KidsPlay software within the [licence scope](LICENSE_SCOPE.md) is MIT-licensed. Educational datasets, third-party artwork, audio and referenced curriculum material have separate rights or are pending clearance; public visibility does not confer permission to reuse every file. See [source policy](docs/ASSET_SOURCES.md) and [licence scope](LICENSE_SCOPE.md).
 
-As of the 2026-09-04 production reconciliation, First Play/visual-choice engineering, Learn About V1, Forest L2/L3, bundled voice V1 and Stories V1 are already merged. The next major cross-cutting engineering vertical is #235 adaptive experience routing; pending real-child/editorial gates remain explicit in #1/#210.
-
-Broad foundational learning is intended to remain free; structured goal programmes, diagnostics, adaptation and mocks are the primary paid-value layer rather than duplicated fact content.
+Our product principles are local-first progress, age-appropriate design, no behavioural advertising, no child-facing public messaging and no manipulative reward loops. These are design commitments, not a certification of legal compliance or an assertion that every build has undergone a privacy audit. Read [child safety](docs/CHILD_SAFETY.md) and [security reporting](SECURITY.md).
