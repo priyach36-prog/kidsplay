@@ -1,0 +1,32 @@
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const url='https://sahnishant.github.io/kidsplay/';
+const rev='a999ae2356b129c44b693fa9071eb5a7bbb25f6b';
+const browser=await chromium.launch({headless:true});
+const ctx=await browser.newContext({viewport:{width:480,height:850},deviceScaleFactor:1,reducedMotion:'reduce',serviceWorkers:'block',recordVideo:{dir:resolve('demo-capture-temp'),size:{width:480,height:850}}});
+let page;
+try {
+  await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(url).origin?r.continue():r.abort());
+  page=await ctx.newPage();
+  const response=await ctx.request.get(url+'release-revision.txt');
+  if(!response.ok()||(await response.text()).trim()!==rev)throw new Error('Live preview revision mismatch');
+  await page.goto(url);
+  await page.getByRole('heading',{name:'Forest Explorer Trail'}).waitFor({timeout:20000});
+  await page.waitForTimeout(2400);
+  await page.getByLabel('Open child navigation').click();
+  await page.waitForTimeout(1700);
+  await page.getByRole('button',{name:'Open practice activities'}).click();
+  await page.waitForTimeout(1700);
+  await page.getByRole('button',{name:'Start First Play sampler'}).click();
+  await page.locator('[data-first-play-mode="first_play"]').waitFor();
+  await page.waitForTimeout(2000);
+  await page.getByRole('button',{name:'Dog',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('[data-first-play-mode="first_play"]')?.getAttribute('data-feedback')==='discovery');
+  await page.waitForTimeout(2600);
+  const video=page.video();
+  await ctx.close();
+  mkdirSync('docs/screenshots',{recursive:true});
+  await video.saveAs('docs/screenshots/first-play-demo.webm');
+  console.log('PASS: recorded exact public preview, synthetic First Play journey; no real child data.');
+} finally { await ctx.close().catch(()=>{}); await browser.close(); }

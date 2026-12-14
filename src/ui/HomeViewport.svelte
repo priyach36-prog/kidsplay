@@ -272,6 +272,7 @@
               </button>
               {#if import.meta.env.DEV}
                 <button class="first-play-launch" type="button" aria-label="Start Hindi First Play pilot" lang="hi" onclick={() => onStartFirstPlay?.('first_play', 'hi-IN')}><span aria-hidden="true">🐾</span><strong>हिंदी में खेलें</strong><small> · Pilot</small></button>
+                <button class="first-play-launch" type="button" aria-label="Start Bengali First Play pilot" lang="bn" onclick={() => onStartFirstPlay?.('first_play', 'bn-IN')}><span aria-hidden="true">🐾</span><strong>বাংলায় খেলো</strong><small> · Pilot</small></button>
               {/if}
             </section>
           {/if}

@@ -16,7 +16,7 @@ npm run dev
 Open the local browser URL printed by Vite.
 
 - `npm run dev` runs `npm run compile:content` automatically before starting Vite. In a fresh checkout, generated files such as `content/questions/__generated-from-knowledge.json` do not exist until compilation runs (they are listed in `.gitignore`).
-- Use Node.js 22 so `npm ci` matches `package-lock.json` and JSDOM `localStorage` tests in `npm run check` behave as in CI (newer majors such as Node 26 / npm 11 can fail `npm ci` on cross-platform optional lockfile entries and break JSDOM `window.localStorage`). On Windows PowerShell with default restricted script policies, invoke `npm.cmd` / `npx.cmd` (or run from Command Prompt or Git Bash).
+- Use the supported Node.js 22 baseline and the CI npm toolchain. A local Node 26 / npm 11 run encountered missing cross-platform optional lockfile entries during `npm ci` and JSDOM `window.localStorage` failures; this does not establish a failure on Node 22. On Windows PowerShell with default restricted script policies, invoke `npm.cmd` / `npx.cmd` (or run from Command Prompt or Git Bash).
 
 ## 2. Inspect a working activity (recipe to play)
 
@@ -73,3 +73,16 @@ npm run test:e2e
 Verify gentle retry, small-screen targets (at least 44px), no answer leak, reduced motion, and correct independent/assisted evidence. Real child feedback requires anonymised adult-supervised review; never claim unperformed checks or human acceptance.
 
 Submit the learning objective, source/rights details, actual test commands/results, environment, and remaining human gates in a PR. Do not publish unreviewed educational material. See [CONTRIBUTING.md](../CONTRIBUTING.md), [LEARNING_CONTRIBUTIONS.md](LEARNING_CONTRIBUTIONS.md), and the [engine manifest](../content/engines/manifest.json) for additional mechanics.
+
+## 5. Reproduce the tutorial contract without changing source
+
+From a fresh checkout, use Node 22 (the supported CI baseline), then run:
+
+```sh
+node scripts/compile-knowledge.mjs
+node scripts/verify-game-tutorial.mjs
+```
+
+Expected: PASS: tutorial recipe, compiled answers and free pack reference agree. The generated assignment maps the dog to its kennel and the rabbit to its burrow. This is a compiler/pack verification, not an independent human gameplay review. For the full browser journey, install dependencies with the supported Node 22/npm toolchain, run the app and follow step 4. If using a newer npm major, do not regenerate the lockfile merely to work around install differences; use the CI toolchain first.
+
+Fresh-checkout source compilation and pack/answer inspection performed on 2026-12-14 at e9f08db07bcbe4c3b3157f633cd05f39d159b563; compiler emitted 840 direct questions and 39 crossword authoring items. Independent contributor feedback remains welcome in #309.

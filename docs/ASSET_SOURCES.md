@@ -80,3 +80,7 @@ Issue #62 starts from the current outputs of `node scripts/report-visual-opportu
 | Twemoji / Noto candidates | Deferred | Their source records remain `candidate`; this pass uses only the already-approved Fluent source. |
 
 The authoring sync fetches only explicitly registered files at the immutable Fluent revision. Normal builds and tests stay offline.
+
+## Independent pinned-source check
+
+On 2026-12-14, every one of the 34 registered local SVG Git blobs was compared with the declared source hash and the actual upstream tree at `1ffb34c752ecf5d402f04cfb4b392c77f57c54bc`; all 34 matched. Keep this exact revision and notice when redistributing. Future imports require equivalent checks, not merely an approved-source label.

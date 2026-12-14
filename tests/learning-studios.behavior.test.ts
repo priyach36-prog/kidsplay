@@ -56,7 +56,7 @@ describe('reusable learning studios and existing topic placements', () => {
 
   it('keeps deeper fraction examples out of the introductory depth', () => {
     expect(getTopicStudioActivityRefs('learn.fractions','fractions.make-and-share','d1_preschool')).toEqual([]);
-    expect(getTopicStudioActivityRefs('learn.fractions','fractions.make-and-share','d2_early_primary')).toHaveLength(2);
+    expect(getTopicStudioActivityRefs('learn.fractions','fractions.make-and-share','d2_early_primary')).toEqual(['studio.fractions.dosa','studio.fractions.garden','studio.fractions.pattern-garden']);
     expect(getTopicStudioActivityRefs('learn.fractions','fractions.equal-shares','d2_early_primary')).toHaveLength(1);
   });
 

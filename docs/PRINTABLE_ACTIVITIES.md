@@ -42,3 +42,17 @@ Draw three panels: a friend finds a seed, something changes, and the friend shar
 
 ## Daily routine
 Draw three cards showing waking up, brushing teeth and going to bed. Discuss what happens in a day; brushing can happen at different times. Adults should encourage flexible routines rather than treating every sequence as a single fact.
+
+## More original activities for older primary learners
+
+### Plan a pretend shop
+A book costs ₹24, a pencil ₹7 and an eraser ₹5. Choose two items with a pretend budget of ₹30. Explain your choice and change. Adult key: book + eraser costs ₹29, leaving ₹1; pencil + eraser costs ₹12, leaving ₹18; book + pencil exceeds the budget. Use drawn money.
+
+### Measure a paper path
+Draw two paths on paper, one straight and one bent. Use a ruler for straight segments and add the segment lengths. Compare the totals. Start measuring at the zero mark. There is no fixed answer; the adult checks the child's measured segments and sum.
+
+### Follow a water droplet
+Draw three panels: liquid water, invisible water vapour represented by an upward arrow, and a droplet on a cool surface. Explain evaporation and condensation. This is a drawing, not an instruction to heat water.
+
+### A pattern with fractions
+Divide a rectangle into eight equal squares. Shade four with diagonal lines, two with dots and two with crosses. Make a second design with the same counts. Adult key: half, quarter, quarter. Use patterns rather than colour alone.

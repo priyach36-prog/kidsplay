@@ -22,4 +22,4 @@ The free pack registry and grade profiles are distinct from actual reviewed lear
 
 ## New learning candidates
 
-Two independently authored draft activities (colour-picture allocation and four-friend picnic sharing) are in docs/learning-candidates/practice-studios.json. They use existing equal-parts and collection-count contracts and practice-only evidence, with a contract test. They are deliberately not registered in production because the existing strict bundle limits and editorial acceptance have not been satisfied. Admission requires reviewed content and an efficient measured runtime integration. See the parent and printable guides for additional creative and practical-life activities.
+Four independently authored, practice-only studio candidates now have canonical question-bank records and existing-topic placements: design a colour picture, share a picnic, follow a water droplet and wash your hands. Their source and correct answers use existing contracts; engineering and human editorial acceptance remain distinct. No new engine, mastery award, official alignment or public deployment is claimed.
