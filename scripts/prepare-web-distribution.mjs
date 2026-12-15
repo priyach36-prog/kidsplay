@@ -8,7 +8,7 @@ const source = resolve('web');
 const write = (name, data) => writeFile(join(root, name), data);
 const index = await readFile(join(root, 'index.html'), 'utf8');
 if (!index.includes('</head>') || index.includes('manifest.webmanifest')) throw new Error('Expected fresh Vite distribution; run npm run build first.');
-for (const name of ['install.js', 'parents.html', 'adult.css', '_headers']) await copyFile(join(source, name), join(root, name));
+for (const name of ['install.js', 'parents.html', 'contribute.html', 'adult.css', '_headers']) await copyFile(join(source, name), join(root, name));
 
 // Original geometric open-book icon. Deterministic PNG encoding, no external assets or package.
 function chunk(type, bytes) {

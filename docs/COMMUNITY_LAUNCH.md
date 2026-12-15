@@ -16,8 +16,8 @@ Start with a few engineering and teacher-training colleges, local educators, lan
 
 Suggested 90-day targets (not forecasts): 100–250 stars, 10–20 external contributors, 20–40 accepted community activities and 3–5 returning contributors. Track merged human contributions, reviewer response time and independently accepted activities; do not count automated commits or stars as educational impact.
 
-## Proposed repository settings
+## Repository settings — 15 December 2026
 
-Additional discovery topics: game-based-learning, educational-software, early-childhood-education, learning-through-play, pwa, accessibility, open-education, multilingual, india. Enable Discussions only when moderation is ready. Upload a cleared social-preview image via repository settings. Maintain one public roadmap and avoid a duplicate wiki.
+Additional discovery topics: game-based-learning, educational-software, early-childhood-education, learning-through-play, pwa, accessibility, open-education, multilingual, india. All nine additional topics have been applied. Discussions is enabled with a welcome announcement and adult-only-in-purpose rules; #1, #307 and #350 are pinned. The social-preview candidate is in [branding/social-preview.png](branding/social-preview.png), using historical synthetic CI captures; check rights and rendering before manually uploading it via repository settings. Maintain one public roadmap and avoid a duplicate wiki.
 
-No external outreach, repository settings change, signed APK or distribution approval is implied by this document.
+No external outreach, signed APK publication or distribution approval is implied by this document. The signed candidate run 49352726360 is waiting for protected-environment approval; a candidate is not a signed public release.

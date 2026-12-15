@@ -12,7 +12,7 @@ Every child deserves the opportunity to learn through play. KidsPlay combines ga
 
 ## See KidsPlay in action
 
-[![Actual First Play gameplay from the browser candidate](docs/screenshots/first-play.webp)](https://sahnishant.github.io/kidsplay/)
+<p><a href="https://sahnishant.github.io/kidsplay/"><img src="docs/screenshots/home.png" alt="Actual KidsPlay home and Forest Explorer Trail" width="210"></a> <a href="https://sahnishant.github.io/kidsplay/"><img src="docs/screenshots/first-play.webp" alt="Actual First Play gameplay" width="210"></a></p>
 
 [Watch a real gameplay recording](docs/screenshots/first-play-demo.webm) · [Screenshot provenance](docs/SCREENSHOTS.md)
 
@@ -39,7 +39,7 @@ You do not need to be a programmer. Pick a small task, comment on the issue, and
 | Testing | [Offline web](https://github.com/sahnishant/kidsplay/issues/344) · [Android phone](https://github.com/sahnishant/kidsplay/issues/345) |
 | Accessibility | [Keyboard and motion](https://github.com/sahnishant/kidsplay/issues/331) · [Contrast](https://github.com/sahnishant/kidsplay/issues/346) |
 
-[All beginner issues](https://github.com/sahnishant/kidsplay/contribute) · [How to contribute](CONTRIBUTING.md) · [Community and credits](docs/COMMUNITY.md) · [Roadmap](docs/OPEN_LEARNING_ROADMAP.md)
+[All beginner issues](https://github.com/sahnishant/kidsplay/contribute) · [How to contribute](CONTRIBUTING.md) · [Community discussions](https://github.com/sahnishant/kidsplay/discussions) · [Community and credits](docs/COMMUNITY.md) · [Roadmap](docs/OPEN_LEARNING_ROADMAP.md)
 
 ## Get started
 

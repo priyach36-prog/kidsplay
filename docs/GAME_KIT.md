@@ -20,3 +20,7 @@ npm run check
 The tutorial verifier checks the existing tutorial contract, not every new recipe. Add focused tests for your own activity and follow the tutorial for affected browser journeys. A new activity needs accurate rights/provenance, accessibility, independent/assisted evidence handling and appropriate educational review. A prototype or draft must not masquerade as a released, reviewed game.
 
 For a real first task see [#332](https://github.com/sahnishant/kidsplay/issues/332). Educators may submit a design and answer examples without writing code. Future preview tooling should reuse the same compiler and evaluator; no separate content schema is proposed here.
+
+## Develop from a browser
+
+A Node 22 devcontainer is provided for GitHub Codespaces or VS Code Dev Containers. Create a codespace from your fork, then run `npm ci` and `npm run dev -- --host 0.0.0.0`. Open forwarded port 5173; keep it private. Codespaces quotas and charges depend on your account. No public deployment, paid API or child account is required. If Linux optional native dependencies are missing, use the existing pinned-version remediation in [public demo CI](../.github/workflows/public-demo-candidate.yml) rather than changing the lockfile. This configuration is a candidate until an actual fresh Codespaces session has been verified.

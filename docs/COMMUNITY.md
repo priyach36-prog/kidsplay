@@ -4,7 +4,7 @@ KidsPlay welcomes adult contributors from software, design, education, language,
 
 ## Where to talk
 
-Use GitHub issues for task-specific questions and proposals. [Launch tracker #307](https://github.com/sahnishant/kidsplay/issues/307) coordinates community readiness. GitHub Discussions is proposed, not yet enabled. If enabled, use adult-oriented categories: Introductions, Ideas, Help, Show and tell, Educator exchange and Announcements. Keep child-facing communication out of the project and report security concerns privately via [SECURITY.md](../SECURITY.md).
+Use GitHub issues for task-specific questions and proposals. [Launch tracker #307](https://github.com/sahnishant/kidsplay/issues/307) coordinates community readiness. [GitHub Discussions](https://github.com/sahnishant/kidsplay/discussions) is enabled. Read the [welcome announcement](https://github.com/sahnishant/kidsplay/discussions/351) and [pinned start-here issue](https://github.com/sahnishant/kidsplay/issues/350). Use Ideas for proposals, Q&A for help, General for educator exchange, Show and tell for contributions, and Announcements for maintainer updates. Discussions are for adults, not a child-facing forum. Keep child-facing communication out of the project and report security concerns privately via [SECURITY.md](../SECURITY.md).
 
 ## Recognition and ownership
 
