@@ -19,8 +19,19 @@ npm run check
 
 The tutorial verifier checks the existing tutorial contract, not every new recipe. Add focused tests for your own activity and follow the tutorial for affected browser journeys. A new activity needs accurate rights/provenance, accessibility, independent/assisted evidence handling and appropriate educational review. A prototype or draft must not masquerade as a released, reviewed game.
 
-For a real first task see [#332](https://github.com/sahnishant/kidsplay/issues/332). Educators may submit a design and answer examples without writing code. Future preview tooling should reuse the same compiler and evaluator; no separate content schema is proposed here.
+For a real first task see [#332](https://github.com/sahnishant/kidsplay/issues/332). Educators may submit a design and answer examples without writing code. The read-only recipe inspector below reuses the production formatter; no separate content schema is introduced.
 
 ## Develop from a browser
 
 A Node 22 devcontainer is provided for GitHub Codespaces or VS Code Dev Containers. Create a codespace from your fork, then run `npm ci` and `npm run dev -- --host 0.0.0.0`. Open forwarded port 5173; keep it private. Codespaces quotas and charges depend on your account. No public deployment, paid API or child account is required. If Linux optional native dependencies are missing, use the existing pinned-version remediation in [public demo CI](../.github/workflows/public-demo-candidate.yml) rather than changing the lockfile. This configuration is a candidate until an actual fresh Codespaces session has been verified.
+
+## Inspect a recipe before changing the game catalogue
+
+Use the local Node-only inspector without starting Vite or installing extra dependencies:
+
+```sh
+node scripts/preview-activity.mjs content/recipes/animal-home-story-activities.json
+node --test scripts/preview-activity.test.mjs
+```
+
+Pass an optional recipe ID if a JSON file contains multiple recipes. You can copy an existing recipe into a separate scratch file, edit the prompt or selected canonical rows, and inspect the result using the same command. The tool prints formatter output, canonical answer IDs, knowledge references and eligible engines, and rejects invalid inputs. It does not write any source or generated files, register a game, or launch a child-facing player. This is an author-facing inspector, not the planned visual editor. Complete normal compilation, focused gameplay tests, review and rights clearance before proposing a production change. Generated knowledge sources may require the normal content compilation first.
