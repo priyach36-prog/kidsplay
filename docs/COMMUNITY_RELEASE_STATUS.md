@@ -1,0 +1,7 @@
+# Release evidence and status
+
+This page holds technical evidence moved from the public README. For current decisions see [release audit](RELEASE_AUDIT.md), [public release](PUBLIC_RELEASE.md), [security and release gates](RELEASE_SECURITY_20261214.md) and [launch issue #307](https://github.com/sahnishant/kidsplay/issues/307).
+
+The browser candidate build and representative synthetic child journey passed at revision 9c42328. [Download the tested web candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16776842062) or [view full-resolution screenshot artifacts](https://github.com/sahnishant/kidsplay/actions/runs/49329620298/artifacts/16775533394). [Download the tested Android debug candidate](https://github.com/sahnishant/kidsplay/actions/runs/49329620304/artifacts/16777755567) for evaluation. The [public installable web preview](https://sahnishant.github.io/kidsplay/) is live; the [deployment record](https://github.com/sahnishant/kidsplay/actions/runs/49338632749) identifies the tested revision. A distribution-signed Android release remains pending.
+
+Android debug candidates are available from successful [Android CI runs](https://github.com/sahnishant/kidsplay/actions/workflows/android-debug.yml), subject to exact-head acceptance. [Screenshot provenance](SCREENSHOTS.md) identifies the actual capture revisions. Do not treat historical checks as certification of a newer head, a physical-device test or educational approval.

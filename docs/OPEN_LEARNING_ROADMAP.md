@@ -13,6 +13,16 @@ A public-facing roadmap for the mission: freely accessible foundational learning
 
 These are targets, not claims of current completeness.
 
+## Now, next, later
+
+| Horizon | Focus |
+| --- | --- |
+| Now | Improve playable experiences, finish release/rights work, make the first contribution easy |
+| Next | Reusable activities, reviewed regional-language pilots, accessible navigation and device acceptance |
+| Later | Educator-friendly authoring, more curriculum companions and community-led language/subject maintenance |
+
+For a small task today, choose a [beginner issue](https://github.com/sahnishant/kidsplay/contribute). The sequencing below remains the technical orientation; #1 and #210 remain authoritative.
+
 ## Sequence
 
 1. Open-source foundation: licence scope, contributor onboarding, privacy and rights audit, public demo/release instructions and issue discovery.

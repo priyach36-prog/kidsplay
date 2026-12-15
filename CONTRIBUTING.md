@@ -1,13 +1,37 @@
-# Contributing to KidsPlay
+# Contribute to KidsPlay
 
-KidsPlay welcomes developers, educators, translators, artists, parents and accessibility contributors. Children should not need a GitHub account to play or give feedback; adults should submit feedback without identifying them.
+Welcome! You can improve a child's learning experience without knowing the whole codebase.
 
-## Choose a contribution
+## Your first contribution
 
-1. Read the [learning roadmap](docs/OPEN_LEARNING_ROADMAP.md) and [existing issues](https://github.com/sahnishant/kidsplay/issues); check #1, #174 and #210 and current PRs for overlap.
-2. For small fixes, fork the repo and make a focused change from current main. For new games, engines, curriculum packs or architecture, propose the learning objective and reuse plan on an existing issue before implementation.
-3. Use Node.js 22, run npm ci and npm run dev. Follow the established content contracts; add or update focused tests and run npm run check. For child-facing changes also run the affected Playwright journeys and describe physical-device or human review still needed.
-4. Submit a PR with the child-facing outcome, relevant issue, changes, validation commands/results, rights/source details and limitations. Never claim unperformed testing or human acceptance.
+1. [Play the web preview](https://sahnishant.github.io/kidsplay/) or explore the [learning catalogue](docs/LEARNING_CATALOGUE.md).
+2. Choose a [good first issue](https://github.com/sahnishant/kidsplay/contribute). Comment on it with your intended scope and wait for a maintainer to confirm there is no overlap before starting substantial work.
+3. For a code change, fork the repo, create a focused branch from current main, and run the commands below. For an educational review or design, you can contribute directly in the issue without installing anything.
+4. Open a PR (or submit the review/design in the issue) with your actual validation, limitations and rights/source information. Ask questions on the issue if stuck.
+
+| Path | First task |
+| --- | --- |
+| Developer | [Game Kit quickstart](docs/GAME_KIT.md) |
+| Educator | [Learning contribution guide](docs/LEARNING_CONTRIBUTIONS.md) |
+| Translator | [Language guide](docs/LANGUAGE_CONTRIBUTIONS.md) |
+| Artist or narrator | [Asset provenance rules](docs/ASSET_SOURCES.md) |
+| Parent or tester | [Parent/teacher guide](docs/PARENTS_AND_TEACHERS.md) |
+| Accessibility contributor | [Beginner issues](https://github.com/sahnishant/kidsplay/contribute) |
+
+## Local development
+
+Use Git, Node.js 22 and npm.
+
+```sh
+git clone https://github.com/sahnishant/kidsplay.git
+cd kidsplay
+npm ci
+npm run dev
+```
+
+For a code or content change, run the relevant focused checks first, then `npm run check`. For child-facing changes also run affected Playwright journeys. See [game tutorial](docs/GAME_TUTORIAL.md). For documentation-only changes, inspect rendered Markdown, links and examples; repository-required CI still applies. Report what was actually executed.
+
+For large changes or new engines, coordinate with an existing issue and current PRs. The internal #1/#174/#210 trackers are useful for maintainers but are not required reading for ordinary starter tasks. Reuse existing contracts rather than creating parallel systems.
 
 ## Quality rules
 
@@ -19,3 +43,5 @@ KidsPlay welcomes developers, educators, translators, artists, parents and acces
 - Independently author prompts, facts and visuals. See [learning contributions](docs/LEARNING_CONTRIBUTIONS.md), [asset rules](docs/ASSET_SOURCES.md) and [licensing](LICENSE_SCOPE.md).
 
 Contributions must be yours to submit. First-party software contributions are offered under MIT; educational content must specify a compatible licence and provenance before admission. Follow the [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately via [SECURITY.md](SECURITY.md).
+
+See [community and recognition](docs/COMMUNITY.md). Adults submit anonymised feedback; children should not need a GitHub account.
