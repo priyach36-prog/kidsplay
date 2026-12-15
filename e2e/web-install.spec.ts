@@ -18,7 +18,7 @@ test('browser install manifest, offline reload and parent resources', async ({ p
   await expect(page.getByRole('heading',{name:'Help build KidsPlay'})).toBeVisible();
   await expect(page.getByRole('link',{name:'Choose a beginner issue'})).toHaveAttribute('href','https://github.com/sahnishant/kidsplay/contribute');
   await expect(page.locator('form')).toHaveCount(0);
-  await page.getByRole('link',{name:'Parents and teachers'}).click();
+  await page.getByRole('link',{name:'Parents and teachers',exact:true}).click();
   await page.getByRole('link',{name:'Play KidsPlay'}).click();
   await expect(page.getByRole('heading',{name:'Forest Explorer Trail'})).toBeVisible();
   await page.evaluate(() => localStorage.setItem('kidsplay.synthetic-offline-test', 'retained'));
