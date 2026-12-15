@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 170" role="img" aria-labelledby="title desc">
+<title id="title">KidsPlay</title><desc id="desc">Colourful geometric play blocks followed by the KidsPlay wordmark.</desc>
+<rect x="12" y="15" width="144" height="140" rx="30" fill="#fff5df"/>
+<rect x="28" y="32" width="51" height="51" rx="12" fill="#ebac3c" transform="rotate(-7 53 57)"/>
+<circle cx="115" cy="57" r="25" fill="#70b99e"/>
+<path d="M32 133 V95 H70 Z" fill="#8299d7" stroke="#8299d7" stroke-linejoin="round" stroke-width="8"/>
+<rect x="91" y="92" width="46" height="44" rx="10" fill="#e897aa" transform="rotate(8 114 114)"/>
+<text x="177" y="100" font-family="system-ui, sans-serif" font-size="83" font-weight="750" fill="#325b83" stroke="#ffffff" stroke-width="1" paint-order="stroke">Kids<tspan fill="#27806e">Play</tspan></text>
+<text x="181" y="138" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#54718a" stroke="#ffffff" stroke-width=".4" paint-order="stroke">LEARN THROUGH PLAY</text></svg>

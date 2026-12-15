@@ -14,6 +14,11 @@ test('browser install manifest, offline reload and parent resources', async ({ p
   }
   await page.goto(new URL('parents.html',base).href);
   await expect(page.getByRole('status')).toContainText('Offline files ready',{timeout:90_000});
+  await page.getByRole('link',{name:'Help build KidsPlay (adults)'}).click();
+  await expect(page.getByRole('heading',{name:'Help build KidsPlay'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Choose a beginner issue'})).toHaveAttribute('href','https://github.com/sahnishant/kidsplay/contribute');
+  await expect(page.locator('form')).toHaveCount(0);
+  await page.getByRole('link',{name:'Parents and teachers',exact:true}).click();
   await page.getByRole('link',{name:'Play KidsPlay'}).click();
   await expect(page.getByRole('heading',{name:'Forest Explorer Trail'})).toBeVisible();
   await page.evaluate(() => localStorage.setItem('kidsplay.synthetic-offline-test', 'retained'));
@@ -32,6 +37,8 @@ test('browser install manifest, offline reload and parent resources', async ({ p
     await page.getByRole('button',{name:'Start First Play sampler'}).click();
     await page.getByRole('button',{name:'Dog',exact:true}).click();
     await expect(page.locator('[data-first-play-mode="first_play"]')).toHaveAttribute('data-feedback','discovery');
+    await page.goto(new URL('contribute.html',base).href);
+    await expect(page.getByRole('heading',{name:'Help build KidsPlay'})).toBeVisible();
     await page.goto(new URL('privacy.html',base).href);
     await expect(page.getByRole('heading',{name:'Information stored on your device'})).toBeVisible();
   } finally { await context.setOffline(false); }

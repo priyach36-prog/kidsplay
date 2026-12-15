@@ -19,6 +19,8 @@ on:
       - 'playwright.web.config.ts'
       - 'scripts/release-inventory.mjs'
       - 'scripts/file-rights-inventory.mjs'
+      - 'scripts/distribution-rights-inventory.mjs'
+      - 'scripts/preview-activity*.mjs'
       - 'src/experience/firstPlayHindi.ts'
       - 'src/ui/FirstPlayViewport.svelte'
       - 'e2e/hindi-first-play*.spec.ts'
@@ -39,6 +41,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
+      - name: Verify contributor recipe inspector
+        run: node --test scripts/preview-activity.test.mjs
       - name: Install dependencies
         run: |
           npm ci --no-audit --no-fund
@@ -90,6 +94,7 @@ jobs:
         run: |
           node scripts/release-inventory.mjs > release-inventory.json
           node scripts/file-rights-inventory.mjs > file-rights-inventory.json
+          node scripts/distribution-rights-inventory.mjs > distribution-rights-inventory.json
       - name: Upload verified candidate (not a public deployment)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -111,3 +116,4 @@ jobs:
           path: |
             release-inventory.json
             file-rights-inventory.json
+            distribution-rights-inventory.json
