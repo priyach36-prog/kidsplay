@@ -97,3 +97,19 @@ test('fractions studio mode controls are keyboard operable with visible focus an
   const transitionDuration = await tryIt.evaluate((element) => getComputedStyle(element).transitionDuration);
   expect(transitionDuration.split(',').every((duration) => Number.parseFloat(duration) === 0)).toBe(true);
 });
+
+test('fractions studio keeps keyboard focus inside its modal dialog', async ({ page }) => {
+  await openCleanApp(page);
+  await openFractions(page);
+
+  const dialog = page.getByRole('dialog');
+  const first = dialog.getByRole('button', { name: 'Back to topic', exact: true });
+  const last = dialog.getByRole('button', { name: 'Start over', exact: true });
+
+  // A modal must not send keyboard users back to the page behind it.
+  await first.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(last).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(first).toBeFocused();
+});
