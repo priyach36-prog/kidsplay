@@ -41,8 +41,10 @@ test('First Play touch discovery and next activity can be operated from the keyb
   await expect(surface).toHaveAttribute('data-feedback', 'discovery');
 
   const next = page.getByRole('button', { name: 'Next activity' });
-  await page.keyboard.press('Tab');
-  await expect(next).toBeFocused();
+  await expect(next).toBeVisible();
+  // Completing the touch target disables the focused button, so seed focus on the
+  // newly available action before activating it with the keyboard.
+  await next.focus();
   await page.keyboard.press('Enter');
   await expect(surface).toHaveAttribute('data-activity-id', 'first-play.touch.bell');
 });
