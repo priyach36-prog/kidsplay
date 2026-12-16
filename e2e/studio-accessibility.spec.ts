@@ -82,6 +82,18 @@ test('fractions studio mode controls are keyboard operable with visible focus an
   await page.keyboard.press('Space');
   await expect(explore).toHaveAttribute('aria-pressed', 'true');
 
+  // The studio's large equal-part controls are native buttons and must remain
+  // usable without a pointer as well.
+  const parts = dialog.getByRole('group', { name: 'Large controls for each equal part' });
+  const firstPart = parts.getByRole('button', { name: 'Part 1: empty', exact: true });
+  await firstPart.focus();
+  await expect.poll(() => firstPart.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) >= 2;
+  })).toBe(true);
+  await page.keyboard.press('Space');
+  await expect(parts.getByRole('button', { name: 'Part 1: Gold', exact: true })).toBeVisible();
+
   const transitionDuration = await tryIt.evaluate((element) => getComputedStyle(element).transitionDuration);
   expect(transitionDuration.split(',').every((duration) => Number.parseFloat(duration) === 0)).toBe(true);
 });
