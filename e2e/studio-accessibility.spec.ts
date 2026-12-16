@@ -15,6 +15,38 @@ async function openFractions(page: Page): Promise<void> {
   await expect(page.getByRole('dialog').locator('.studio')).toBeVisible();
 }
 
+test('First Play touch discovery and next activity can be operated from the keyboard', async ({ page }) => {
+  await openCleanApp(page);
+  await page.getByLabel('Open child navigation').click();
+  await page.getByRole('button', { name: 'Open practice activities' }).click();
+  await page.getByRole('button', { name: 'Start First Play sampler' }).click();
+
+  const surface = page.locator('[data-first-play-mode="first_play"]');
+  await expect(surface).toHaveAttribute('data-activity-id', 'first-play.touch.dog');
+  expect(await page.evaluate(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+
+  // Seed the first control, then traverse the sound and activity controls with Tab.
+  const back = page.getByRole('button', { name: 'Back', exact: true });
+  const sound = page.getByRole('button', { name: 'Turn sound off' });
+  const dog = page.getByRole('button', { name: 'Dog', exact: true });
+  await back.focus();
+  await page.keyboard.press('Tab');
+  await expect(sound).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(dog).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(sound).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  await expect(surface).toHaveAttribute('data-feedback', 'discovery');
+
+  const next = page.getByRole('button', { name: 'Next activity' });
+  await page.keyboard.press('Tab');
+  await expect(next).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(surface).toHaveAttribute('data-activity-id', 'first-play.touch.bell');
+});
+
 test('fractions studio mode controls are keyboard operable with visible focus and reduced motion', async ({ page }) => {
   await openCleanApp(page);
   await openFractions(page);
@@ -39,6 +71,14 @@ test('fractions studio mode controls are keyboard operable with visible focus an
   await expect(tryIt).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(tryIt).toHaveAttribute('aria-pressed', 'true');
+
+  // Reverse traversal and Space activation cover the other direction through the mode controls.
+  await page.keyboard.press('Shift+Tab');
+  await expect(showMe).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(explore).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(explore).toHaveAttribute('aria-pressed', 'true');
 
   const transitionDuration = await tryIt.evaluate((element) => getComputedStyle(element).transitionDuration);
   expect(transitionDuration.split(',').every((duration) => Number.parseFloat(duration) === 0)).toBe(true);
