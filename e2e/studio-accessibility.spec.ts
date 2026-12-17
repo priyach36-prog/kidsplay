@@ -16,6 +16,7 @@ async function openFractions(page: Page): Promise<void> {
 }
 
 test('First Play touch discovery and next activity can be operated from the keyboard', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openCleanApp(page);
   await page.getByLabel('Open child navigation').click();
   await page.getByRole('button', { name: 'Open practice activities' }).click();
